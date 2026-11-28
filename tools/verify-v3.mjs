@@ -126,8 +126,16 @@ if (world.version !== VERSION) problems.push(`version is ${world.version}`);
 if (world.id !== WORLD_ID) problems.push('world id changed');
 if (world.coreVersion !== '12.331') problems.push('coreVersion changed');
 const reqIds = (world.relationships?.requires ?? []).map(r => r.id).sort();
-for (const need of ['fxmaster', 'goldwater-assets', 'token-variants']) {
+const recIds = (world.relationships?.recommends ?? []).map(r => r.id).sort();
+for (const need of ['goldwater-assets', 'token-variants']) {
   if (!reqIds.includes(need)) problems.push(`missing required module ${need}`);
+}
+// 3.2.0 made FXMaster optional on purpose; earlier versions still require it.
+if (VERSION === '3.2.0') {
+  if (reqIds.includes('fxmaster')) problems.push('fxmaster is still required in 3.2.0');
+  if (!recIds.includes('fxmaster')) problems.push('fxmaster is not recommended in 3.2.0');
+} else if (!reqIds.includes('fxmaster')) {
+  problems.push('missing required module fxmaster');
 }
 if ((world.relationships?.recommends ?? []).some(r => /tom-?cartos/i.test(r.id))) problems.push('Tom Cartos still recommended');
 if (JSON.stringify(world).includes('releases/download/v1.1.0')) problems.push('stale pinned URL');

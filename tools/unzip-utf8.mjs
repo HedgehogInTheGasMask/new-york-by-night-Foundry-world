@@ -38,7 +38,11 @@ for (let n = 0; n < count; n++) {
   const name = decodeName(buf.slice(ptr + 46, ptr + 46 + nameLen), flags);
   ptr += 46 + nameLen + extraLen + commentLen;
 
-  if (name.endsWith('/')) { fs.mkdirSync(path.join(destDir, name), { recursive: true }); continue; }
+  if (name.endsWith('/')) {
+    const dir = path.join(destDir, name);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    continue;
+  }
 
   const lNameLen = buf.readUInt16LE(localOffset + 26);
   const lExtraLen = buf.readUInt16LE(localOffset + 28);
@@ -48,7 +52,7 @@ for (let n = 0; n < count; n++) {
 
   const target = path.join(destDir, name);
   const parent = path.dirname(target);
-  if (parent !== destDir) fs.mkdirSync(parent, { recursive: true });
+  if (parent !== destDir && !fs.existsSync(parent)) fs.mkdirSync(parent, { recursive: true });
   fs.writeFileSync(target, out);
   if (out.length !== size || (crc && zlib.crc32 ? zlib.crc32(out) !== crc : false)) {
     throw new Error(`size/crc mismatch for ${name}`);
