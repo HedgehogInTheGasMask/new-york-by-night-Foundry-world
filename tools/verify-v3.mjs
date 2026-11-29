@@ -131,7 +131,7 @@ for (const need of ['goldwater-assets', 'token-variants']) {
   if (!reqIds.includes(need)) problems.push(`missing required module ${need}`);
 }
 // 3.2.0 made FXMaster optional on purpose; earlier versions still require it.
-if (VERSION === '3.2.0') {
+if (['3.2.0', '3.3.0'].includes(VERSION)) {
   if (reqIds.includes('fxmaster')) problems.push('fxmaster is still required in 3.2.0');
   if (!recIds.includes('fxmaster')) problems.push('fxmaster is not recommended in 3.2.0');
 } else if (!reqIds.includes('fxmaster')) {
