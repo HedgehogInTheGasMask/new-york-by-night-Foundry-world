@@ -24,9 +24,32 @@ GitHub ограничивает размер одного файла релиз�
 
 | Пакет | Версия | Когда повышать |
 |---|---|---|
-| Мир `goldwater-cuckold` | **3.3.0** | меняются сцены, акторы, зависимости или настройки мира |
+| Мир `goldwater-cuckold` | **3.4.0** | меняются сцены, акторы, зависимости или настройки мира |
 | `goldwater-assets` | 1.0.0 | меняется состав файлов ассетов |
 | FXMaster | 5.0.1 | не повышается: это эталон снега, архив upstream неизменен |
+
+## Сборка мира 3.4.0
+
+3.4.0 собирается поверх 3.3.0 (`build/world-v3`); бэкап данных до синхронизации —
+`build/v33-data-backup`, манифест до правки — `build/v34-world-before.json`.
+
+```bash
+# дамп живого мира снят в audit/live34/*.json (документы всех коллекций)
+node tools/diff34-live.mjs --json ../audit/diff34.json   # что отличается от сборки
+node tools/sync34.mjs                                    # перенос правок в build/world-v3
+node tools/fetch34.mjs                                   # файлы, которые есть только на сервере
+node tools/tva34.mjs                                     # пути поиска Token Variant Art
+node tools/slim34.mjs --apply                            # обезжиривание
+node tools/compact34.mjs                                 # компактирование LevelDB
+node tools/version34.mjs                                 # версия 3.4.0
+node tools/verify34.mjs                                  # проверки данных и ссылок
+node tools/package-v34.mjs                               # dist/v3.4.0 + хеши
+bash tools/publish-v34.sh                                # черновик релиза и загрузка
+bash tools/finalize-v34b.sh                              # замена ассетов и публикация
+```
+
+`compact34.mjs` обязателен: без него LevelDB несёт старые SST-сегменты после массовых правок
+(в 3.4.0 это 76 МБ лишнего веса в архиве).
 
 ## Сборка мира 3.3.0
 
