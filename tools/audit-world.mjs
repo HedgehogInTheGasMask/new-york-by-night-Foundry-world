@@ -174,7 +174,9 @@ for (const col of COLLECTIONS) {
   data[col] = res;
   documents += res.docs.length + [...res.embedded.values()].reduce((s, l) => s + l.length, 0);
 }
-const actors = data.actors?.docs ?? [];
+// a collection that could not be read must not stop the run: report it and keep going with empty data
+for (const col of COLLECTIONS) if (!data[col]) data[col] = { docs: [], embedded: new Map(), raw: [] };
+const actors = data.actors.docs;
 const scenes = data.scenes?.docs ?? [];
 const folders = data.folders?.docs ?? [];
 const settings = data.settings?.docs ?? [];
