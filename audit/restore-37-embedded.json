@@ -1,0 +1,82 @@
+{
+  "apply": true,
+  "version": "3.7.0",
+  "collections": {
+    "actors": {
+      "documents": 195,
+      "liveMatched": 130,
+      "rebuilt": 260,
+      "totalIds": 2798,
+      "unresolved": [],
+      "liveSetMismatch": [],
+      "byField": {
+        "items": 195,
+        "effects": 195
+      }
+    },
+    "journal": {
+      "documents": 8,
+      "liveMatched": 8,
+      "rebuilt": 0,
+      "totalIds": 44,
+      "unresolved": [],
+      "liveSetMismatch": [],
+      "byField": {
+        "pages": 8
+      }
+    },
+    "playlists": {
+      "documents": 6,
+      "liveMatched": 5,
+      "rebuilt": 1,
+      "totalIds": 49,
+      "unresolved": [],
+      "liveSetMismatch": [
+        {
+          "id": "kFG2zhnvwFOTyf6g",
+          "name": "Battle Themes",
+          "field": "sounds",
+          "live": 6,
+          "keys": 3
+        }
+      ],
+      "byField": {
+        "sounds": 6
+      }
+    },
+    "scenes": {
+      "documents": 12,
+      "liveMatched": 33,
+      "rebuilt": 75,
+      "totalIds": 1624,
+      "unresolved": [],
+      "liveSetMismatch": [],
+      "byField": {
+        "tokens": 12,
+        "walls": 12,
+        "lights": 12,
+        "notes": 12,
+        "tiles": 12,
+        "sounds": 12,
+        "drawings": 12,
+        "regions": 12,
+        "templates": 12
+      }
+    },
+    "items": {
+      "documents": 8,
+      "liveMatched": 0,
+      "rebuilt": 8,
+      "totalIds": 0,
+      "unresolved": [],
+      "liveSetMismatch": [],
+      "byField": {
+        "effects": 8
+      }
+    }
+  },
+  "worldJson": {
+    "version": "3.7.0",
+    "id": "goldwater-cuckold"
+  }
+}

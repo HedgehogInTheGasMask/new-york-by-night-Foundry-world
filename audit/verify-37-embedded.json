@@ -1,0 +1,80 @@
+{
+  "actors": {
+    "documents": 195,
+    "referenced": 2798,
+    "embeddedKeys": 2798,
+    "fields": {
+      "items": 195,
+      "effects": 195
+    },
+    "orphans": 0,
+    "missing": 0,
+    "nonString": 0,
+    "orderDiffersFromLive": 0
+  },
+  "journal": {
+    "documents": 8,
+    "referenced": 44,
+    "embeddedKeys": 44,
+    "fields": {
+      "pages": 8
+    },
+    "orphans": 0,
+    "missing": 0,
+    "nonString": 0,
+    "orderDiffersFromLive": 0
+  },
+  "playlists": {
+    "documents": 6,
+    "referenced": 49,
+    "embeddedKeys": 49,
+    "fields": {
+      "sounds": 6
+    },
+    "orphans": 0,
+    "missing": 0,
+    "nonString": 0,
+    "orderDiffersFromLive": 0
+  },
+  "scenes": {
+    "documents": 12,
+    "referenced": 1624,
+    "embeddedKeys": 1624,
+    "fields": {
+      "tokens": 12,
+      "walls": 12,
+      "lights": 12,
+      "notes": 12,
+      "tiles": 12,
+      "sounds": 12,
+      "drawings": 12,
+      "regions": 12,
+      "templates": 12
+    },
+    "orphans": 0,
+    "missing": 0,
+    "nonString": 0,
+    "orderDiffersFromLive": 0
+  },
+  "items": {
+    "documents": 8,
+    "referenced": 0,
+    "embeddedKeys": 0,
+    "fields": {
+      "effects": 8
+    },
+    "orphans": 0,
+    "missing": 0,
+    "nonString": 0,
+    "orderDiffersFromLive": 0
+  },
+  "content": {
+    "actors": 195,
+    "actorsWithDisciplines": 135,
+    "disciplineItems": 1574,
+    "actorsWithNotes": 126,
+    "noteItems": 662
+  },
+  "problemCount": 0,
+  "problems": []
+}

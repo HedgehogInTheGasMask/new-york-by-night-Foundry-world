@@ -2,25 +2,25 @@
   "version": "3.7.0",
   "OUT": "C:/Users/user1/Desktop/Goldwater cuckold 3.7.0",
   "zipInfo": {
-    "files": 503,
-    "bytes": 422652408
+    "files": 484,
+    "bytes": 327302336
   },
-  "worldSha": "b53933bacc60056e5026400611314be56860766334474869ecf4224eeb711e23",
+  "worldSha": "8bc7d591a2a7c116433c894b4c7358f4cc56e6f7c823903042bf5fff0966ea40",
   "files": [
     {
       "f": "README.txt",
       "bytes": 1680,
-      "sha256": "a62f6a782d8ab840ace40a1ecd7d3403e12bbbc659bd0aef2828b370923041ea"
+      "sha256": "a8e37541a3378dded118e3fbced10509f09544e24ca85a3c6d8a3f6d6ac23f89"
     },
     {
       "f": "RELEASE-NOTES.md",
-      "bytes": 4435,
-      "sha256": "a7819e649e76604ef67fbcac50a25adc973ccf3d90a45d149998cd530770ac23"
+      "bytes": 5268,
+      "sha256": "8a265554970d2ea8fb04280c6d5704827bca3ea66049d90c9b96558980834f92"
     },
     {
       "f": "SHA256SUMS.txt",
       "bytes": 643,
-      "sha256": "8e0c812f4f8a2d698b2da57385de07eca48957f32cd45c914b936092a407d22c"
+      "sha256": "035f3bc0968ff7a1c786e9c1f5a1100fc62ff176c9a369efb4d860413c8a785b"
     },
     {
       "f": "fxmaster-5.0.1.zip",
@@ -49,13 +49,13 @@
     },
     {
       "f": "world.zip",
-      "bytes": 422652408,
-      "sha256": "b53933bacc60056e5026400611314be56860766334474869ecf4224eeb711e23"
+      "bytes": 327302336,
+      "sha256": "8bc7d591a2a7c116433c894b4c7358f4cc56e6f7c823903042bf5fff0966ea40"
     },
     {
       "f": "world.zip.sha256",
       "bytes": 76,
-      "sha256": "f0b9a4bcc2782642317f7e2f5cc0994a5870708ce0b7fba00f636f568001d860"
+      "sha256": "6bd788facc60eb3b9bc5487110ba49957102df263d2fdfc26fee18294fe135b2"
     }
   ]
 }
