@@ -1,0 +1,35 @@
+{
+  "apply": true,
+  "version": "3.7.0",
+  "actors": 195,
+  "items": 2798,
+  "actorsWithItems": 142,
+  "restoredArrays": 147,
+  "alreadyHadArray": 48,
+  "emptyAfter": [
+    {
+      "id": "DZcuxFlfHlI9fQDs",
+      "name": "Лобанов"
+    },
+    {
+      "id": "ho8YxtkRBSN1EB4q",
+      "name": "Байк"
+    },
+    {
+      "id": "mHxC8O8mSnn7betV",
+      "name": "Monokoleso"
+    },
+    {
+      "id": "n8HrcX0i6Z27BJyX",
+      "name": "123"
+    },
+    {
+      "id": "rlD9QzJignCAK0KG",
+      "name": "Тёмнов"
+    }
+  ],
+  "worldJson": {
+    "version": "3.7.0",
+    "id": "goldwater-cuckold"
+  }
+}

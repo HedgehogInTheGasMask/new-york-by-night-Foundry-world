@@ -1,0 +1,61 @@
+{
+  "version": "3.7.0",
+  "OUT": "C:/Users/user1/Desktop/Goldwater cuckold 3.7.0",
+  "zipInfo": {
+    "files": 503,
+    "bytes": 422652408
+  },
+  "worldSha": "b53933bacc60056e5026400611314be56860766334474869ecf4224eeb711e23",
+  "files": [
+    {
+      "f": "README.txt",
+      "bytes": 1680,
+      "sha256": "a62f6a782d8ab840ace40a1ecd7d3403e12bbbc659bd0aef2828b370923041ea"
+    },
+    {
+      "f": "RELEASE-NOTES.md",
+      "bytes": 4435,
+      "sha256": "a7819e649e76604ef67fbcac50a25adc973ccf3d90a45d149998cd530770ac23"
+    },
+    {
+      "f": "SHA256SUMS.txt",
+      "bytes": 643,
+      "sha256": "8e0c812f4f8a2d698b2da57385de07eca48957f32cd45c914b936092a407d22c"
+    },
+    {
+      "f": "fxmaster-5.0.1.zip",
+      "bytes": 19091230,
+      "sha256": "1c7574caac13c8555cb4e961832dd93cfb8870e331b62089be62bf13202ee8df"
+    },
+    {
+      "f": "fxmaster.json",
+      "bytes": 2225,
+      "sha256": "7731faf7b9669c3f4db6ae9296d56c73d19e228da99f0ddc9e18b6501dd2fee9"
+    },
+    {
+      "f": "goldwater-assets.zip",
+      "bytes": 1121933800,
+      "sha256": "b8fe70d11ff1220c53e900d5eb2db08194b91472706a8a99bab42dd38616526a"
+    },
+    {
+      "f": "module.json",
+      "bytes": 1499,
+      "sha256": "f3bf51e57dc3bbef82a4a9b7ed9dfd197a48e6f130843cfb99609d255df3580d"
+    },
+    {
+      "f": "world.json",
+      "bytes": 3994,
+      "sha256": "5d9079d82c000e40d5102f62ccafb7b9d577d010df22593bd211b3a5f51b37db"
+    },
+    {
+      "f": "world.zip",
+      "bytes": 422652408,
+      "sha256": "b53933bacc60056e5026400611314be56860766334474869ecf4224eeb711e23"
+    },
+    {
+      "f": "world.zip.sha256",
+      "bytes": 76,
+      "sha256": "f0b9a4bcc2782642317f7e2f5cc0994a5870708ce0b7fba00f636f568001d860"
+    }
+  ]
+}

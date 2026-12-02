@@ -1,0 +1,242 @@
+{
+  "a": {
+    "actors": 195,
+    "items": 2798
+  },
+  "b": {
+    "actors": 195,
+    "items": 2798
+  },
+  "actorDocsDiffering": 147,
+  "itemDocsShared": 2798,
+  "itemDocsDiffering": 0,
+  "actorPathHistogram": {
+    "items[].name": 2798,
+    "items[].type": 2798,
+    "items[].system.iscreated": 2798,
+    "items[].system.isactive": 2798,
+    "items[].system.isvisible": 2798,
+    "items[].system.isremovable": 2798,
+    "items[].system.version": 2798,
+    "items[].system.parentid": 2798,
+    "items[].system.worldanvil": 2798,
+    "items[].system.reference": 2798,
+    "items[].system.description": 2798,
+    "items[].system.details": 2798,
+    "items[].system.property.length": 2798,
+    "items[].system.bonuslist.length": 2798,
+    "items[]._id": 2798,
+    "items[].img": 2798,
+    "items[].effects.length": 2798,
+    "items[].folder": 2798,
+    "items[].sort": 2798,
+    "items[].ownership.default": 2798,
+    "items[]._stats.compendiumSource": 2798,
+    "items[]._stats.duplicateSource": 2798,
+    "items[]._stats.coreVersion": 2798,
+    "items[]._stats.systemId": 2798,
+    "items[]._stats.systemVersion": 2798
+  },
+  "itemPathHistogram": {},
+  "actorSample": [
+    {
+      "name": "hong lu",
+      "id": "0RizBnzWQm0p15Vj",
+      "changes": [
+        {
+          "path": "items.length",
+          "b": 5,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].name",
+          "b": "Легкий нагоняй",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].type",
+          "b": "Power",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.iscreated",
+          "b": true,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isactive",
+          "b": true,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isvisible",
+          "b": true,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isremovable",
+          "b": false,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.version",
+          "b": "4.0.3",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.parentid",
+          "b": "LEaDKP700bJ9IWnX",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.worldanvil",
+          "b": "",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.reference",
+          "b": "",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.description",
+          "b": "",
+          "kind": "added"
+        }
+      ]
+    },
+    {
+      "name": "Элизабет Хорсманден «Марлена»",
+      "id": "0Rw1rLl87mdfnJms",
+      "changes": [
+        {
+          "path": "items.length",
+          "b": 16,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].name",
+          "b": "Богатство",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].type",
+          "b": "Feature",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.iscreated",
+          "b": true,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isactive",
+          "b": false,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isvisible",
+          "b": true,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isremovable",
+          "b": false,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.version",
+          "b": "4.2.12",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.parentid",
+          "b": "",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.worldanvil",
+          "b": "",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.reference",
+          "b": "",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.description",
+          "b": "",
+          "kind": "added"
+        }
+      ]
+    },
+    {
+      "name": "Диана Вик",
+      "id": "24ftLe3Ipch0A0Ji",
+      "changes": [
+        {
+          "path": "items.length",
+          "b": 10,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].folder",
+          "b": "Hb26V6L4CPcBJBk7",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].name",
+          "b": "Величие",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].type",
+          "b": "Power",
+          "kind": "added"
+        },
+        {
+          "path": "items[0]._id",
+          "b": "l5y0n70GiqQLfIDY",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].img",
+          "b": "systems/worldofdarkness/assets/img/items/mainpower_vampire.svg",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.iscreated",
+          "b": true,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isactive",
+          "b": false,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isvisible",
+          "b": true,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.isremovable",
+          "b": false,
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.version",
+          "b": "4.2.12",
+          "kind": "added"
+        },
+        {
+          "path": "items[0].system.parentid",
+          "b": "",
+          "kind": "added"
+        }
+      ]
+    }
+  ],
+  "itemSample": []
+}

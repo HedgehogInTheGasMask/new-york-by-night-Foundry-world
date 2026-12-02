@@ -1,0 +1,3206 @@
+{
+  "build37": {
+    "actors": 195,
+    "keys": 2993,
+    "itemsTotal": 2798,
+    "types": {
+      "Vampire": 174,
+      "Mortal": 18,
+      "Werewolf": 1,
+      "Creature": 2
+    },
+    "itemTypes": {
+      "wod.types.disciplinepower": 798,
+      "wod.types.discipline": 455,
+      "wod.types.background": 483,
+      "Melee Weapon": 350,
+      "wod.types.knowledgesecondability": 32,
+      "wod.types.skillsecondability": 32,
+      "wod.types.merit": 105,
+      "wod.types.othertraits": 11,
+      "wod.types.talentsecondability": 10,
+      "wod.types.flaw": 61,
+      "wod.types.expspent": 61,
+      "wod.types.expgained": 37,
+      "wod.types.disciplinepath": 61,
+      "wod.types.disciplinepathpower": 235,
+      "wod.types.ritual": 25,
+      "Ranged Weapon": 9,
+      "Armor": 6,
+      "attribute_buff": 16,
+      "attribute_diff": 8,
+      "wod.types.device": 1,
+      "wod.types.bloodbound": 2
+    },
+    "withDisc": 135,
+    "withNotesItems": 126,
+    "withNotesText": 111,
+    "discItems": 1574,
+    "noteItems": 662,
+    "actorsWithItems": 142,
+    "perActor": {
+      "0RizBnzWQm0p15Vj": {
+        "name": "hong lu",
+        "type": "Vampire",
+        "items": 5,
+        "disc": 5,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "0Rw1rLl87mdfnJms": {
+        "name": "Элизабет Хорсманден «Марлена»",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "1H2UbQgcR1QPnNVH": {
+        "name": "Мия Гонсалес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "1M4zpB2de0A3m3d7": {
+        "name": "Жанна Невельсон",
+        "type": "Mortal",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "24ftLe3Ipch0A0Ji": {
+        "name": "Диана Вик",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 7,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "25lcH76EbmnkZa6V": {
+        "name": "Джулия Мартинес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "3JlL0fvI18Od2or8": {
+        "name": "Майкл Невельсон",
+        "type": "Mortal",
+        "items": 2,
+        "disc": 0,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "49Kbac7CRjqIUAts": {
+        "name": "Крид",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 8,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "4HKSfwtw2XYY55tu": {
+        "name": "Матео Флорес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "4Zm4L6YmDs8rBQ2e": {
+        "name": "Этан О'Коннор",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "4hz4bexszQU26ogt": {
+        "name": "Тэйшон Кёрнс",
+        "type": "Vampire",
+        "items": 9,
+        "disc": 4,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "4tRhY7NzS1wjSHUt": {
+        "name": "Аргус",
+        "type": "Mortal",
+        "items": 19,
+        "disc": 6,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "567Gt5Bh10gi3K11": {
+        "name": "Ноа Уокер",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "5BA0GPByTBMLdi5H": {
+        "name": "Джезебель",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 15,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "5DSK76KJarktAreZ": {
+        "name": "Джерри Смит",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 4,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "5rF0TJIhE2HyLMXF": {
+        "name": "Босс Каллихан",
+        "type": "Vampire",
+        "items": 25,
+        "disc": 16,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "6V0EIhv1MvfDXG5b": {
+        "name": "Натан Харрис",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "6mo6gQpM59uDZ14X": {
+        "name": "Майк Росс",
+        "type": "Vampire",
+        "items": 28,
+        "disc": 13,
+        "notes": 9,
+        "textFilled": 0
+      },
+      "75nTobM0Zfr6WPIu": {
+        "name": "Дэвид Рамирес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "7Ojo2Hm8lZ0wl8ZD": {
+        "name": "Томас Артуро",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 7,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "7jZs2yCThugLVb1p": {
+        "name": "Белль Экитон",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 5,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "7xqswRxfwfaHdR7O": {
+        "name": "Карл Йохансен",
+        "type": "Vampire",
+        "items": 37,
+        "disc": 30,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "8NgVNzE0mfL65XR6": {
+        "name": "Валерия Мартинес",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 8,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "8WfE5nI9wmpagzom": {
+        "name": "вась",
+        "type": "Vampire",
+        "items": 9,
+        "disc": 3,
+        "notes": 6,
+        "textFilled": 0
+      },
+      "90ncEg9V8wNIDKAf": {
+        "name": "Топкэт (Copy)",
+        "type": "Mortal",
+        "items": 11,
+        "disc": 6,
+        "notes": 3,
+        "textFilled": 1
+      },
+      "95nfeyKXOYAi5pOD": {
+        "name": "Эшлинг Стёрбридж",
+        "type": "Vampire",
+        "items": 61,
+        "disc": 49,
+        "notes": 9,
+        "textFilled": 1
+      },
+      "99LhkkHgUWGTfS6g": {
+        "name": "пидор 1",
+        "type": "Vampire",
+        "items": 2,
+        "disc": 2,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "A6QQTDqtG41PJq6v": {
+        "name": "Винс Черутти",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 7,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "AK15WnZxsSpVFqE3": {
+        "name": "Джим Гандер (Copy)",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "AZpH1J1W5JxjZUNp": {
+        "name": "Белль Экитон (Copy)",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 5,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "AjZ1CB9nlqU4OXDU": {
+        "name": "Босс Каллихан",
+        "type": "Vampire",
+        "items": 25,
+        "disc": 16,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "B48A9x5g1fIPaOMD": {
+        "name": "Эугенио Эстевес",
+        "type": "Vampire",
+        "items": 57,
+        "disc": 45,
+        "notes": 9,
+        "textFilled": 1
+      },
+      "BBSssovZb4w5XExN": {
+        "name": "Тэйшон Кёрнс",
+        "type": "Vampire",
+        "items": 9,
+        "disc": 4,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "BDGBchSLEyzwYGt4": {
+        "name": "Ариа Ким",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "BUAcswPAEKut2Ouh": {
+        "name": "Оскар Вильяреаль",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "BcAjhiiis1SL92yU": {
+        "name": "Кэтрин Вайс",
+        "type": "Vampire",
+        "items": 45,
+        "disc": 37,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "BlfQl8ZTsDi260jn": {
+        "name": "пидор 2",
+        "type": "Vampire",
+        "items": 4,
+        "disc": 3,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "CH03Y02WsGFpEimQ": {
+        "name": "Райан Джеймс",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "CVEYEF3DWImmWWU0": {
+        "name": "Птенец Тзимисце",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 6,
+        "notes": 1,
+        "textFilled": 0
+      },
+      "CuLB63OnDP3nb9lG": {
+        "name": "Горгулья 2",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 8,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "DBJ4hy0f1bc9ZuNp": {
+        "name": "Калеброс",
+        "type": "Vampire",
+        "items": 33,
+        "disc": 21,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "DZcuxFlfHlI9fQDs": {
+        "name": "Лобанов",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Dajx9qEVnyDZqwKk": {
+        "name": "Лиам Андерсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Dnqqj3OtlcxpZ9sV": {
+        "name": "Эстер Рид",
+        "type": "Vampire",
+        "items": 11,
+        "disc": 6,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "DyHj1nxjx1g3EHkG": {
+        "name": "Гебель Фон Штирлиц",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 1,
+        "notes": 9,
+        "textFilled": 0
+      },
+      "EF0rZJhKNYhl2W2W": {
+        "name": "София Ли",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "EMfI4yqpVraxxkBO": {
+        "name": "Джейкоб Хэнсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "ES37e1dE1op3y72O": {
+        "name": "Стивен Кларк",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 11,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "Ew41sW9UFL1S9xzZ": {
+        "name": "Николас Ортис",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "F77sMyk2KIWkyY3P": {
+        "name": "Джонатан Гарсел",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 7,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "FGiYD2d9fj2cdsgK": {
+        "name": "Адская гончая",
+        "type": "Mortal",
+        "items": 13,
+        "disc": 2,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "FXI55QzOTHFBPLmq": {
+        "name": "Стивен Кларк",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 11,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "FeKKKHTT13A2uYXd": {
+        "name": "Николас Чанг",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "GxEemTNU1wbUNZFf": {
+        "name": "Бенджамин Ричардс",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "H0fr1FcXAIby8ISB": {
+        "name": "Варя Корлов",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 16,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "Hq30uo8tIKCtwG1t": {
+        "name": "Рюрик Ракоши",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 9,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "IHpXKH5fq7HkwqRI": {
+        "name": "Леонардо Маркес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "InXIUkLAtTryQTaV": {
+        "name": "Филипп Беннет",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "KZXLGGHmjvlDKmgz": {
+        "name": "sutener pidor",
+        "type": "Vampire",
+        "items": 4,
+        "disc": 4,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "KqbRpVcNvVeltp8V": {
+        "name": "Кадир Аль-Асмей",
+        "type": "Vampire",
+        "items": 20,
+        "disc": 12,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "LAJBPCwpkBuoCe0d": {
+        "name": "Тео Белл",
+        "type": "Vampire",
+        "items": 32,
+        "disc": 21,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "LF937HCorU59kqBp": {
+        "name": "Дэвид Морган",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 9,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "LOk15APXdYa17482": {
+        "name": "Иветта Печальная",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 5,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "LuYj8vJkAKvFAskb": {
+        "name": "Франсиско Доминго де Полонья",
+        "type": "Vampire",
+        "items": 45,
+        "disc": 36,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "MLRFn92OtrGPF1Aw": {
+        "name": "Эшлинг Стёрбридж",
+        "type": "Vampire",
+        "items": 61,
+        "disc": 49,
+        "notes": 9,
+        "textFilled": 1
+      },
+      "MPYZNnbJL2YL6RuR": {
+        "name": "Илайджа Смит",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "MRrVdSvsZHVQa9ks": {
+        "name": "Вкид",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 4,
+        "notes": 3,
+        "textFilled": 0
+      },
+      "MpBJuaVfSSO40ssu": {
+        "name": "Бобби Прайд",
+        "type": "Mortal",
+        "items": 1,
+        "disc": 0,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "N5XEbghPUDnpZJzF": {
+        "name": "Бобби Прайд",
+        "type": "Mortal",
+        "items": 1,
+        "disc": 0,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "NAazd1ziRbEi5u9z": {
+        "name": "Жанна Невельсон",
+        "type": "Mortal",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "NBjUFww2nAv6VkYe": {
+        "name": "Винс Черутти",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 7,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "NDM89mGyACzbxg6B": {
+        "name": "Александр Чой",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "NDxNkRzn1oypydl8": {
+        "name": "Топкэт",
+        "type": "Mortal",
+        "items": 11,
+        "disc": 6,
+        "notes": 3,
+        "textFilled": 1
+      },
+      "NXkREKAEhfClCJ51": {
+        "name": "Чижик",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 10,
+        "textFilled": 1
+      },
+      "NaZ7JwXU53MqUZas": {
+        "name": "Вампир",
+        "type": "Vampire",
+        "items": 1,
+        "disc": 1,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "NphIVLvawtnYzkIG": {
+        "name": "Тобиас Грэй",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "OqiNWiWc9H0ArlIn": {
+        "name": "Картер Вандервейден",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 14,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "OxDb5Wzu2GicTPL7": {
+        "name": "Грейс Ким",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "PSqSXtbvYS5OnuNi": {
+        "name": "Эугенио Эстевес",
+        "type": "Vampire",
+        "items": 57,
+        "disc": 45,
+        "notes": 9,
+        "textFilled": 1
+      },
+      "PptdVY9CZJZVCrL8": {
+        "name": "Эмма Дэвис",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Q7K1gE9Bti9TPzrO": {
+        "name": "Элизабет Хорсманден «Марлена»",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "QOHhzUI0aqDgaqLW": {
+        "name": "Тирон Картер",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "QR2cclxtrw08R8yT": {
+        "name": "Диана Вик",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 7,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "QYyugSvmUd8CZlYm": {
+        "name": "ЧМОргенштерн алишероW.I.T.C.H.",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 7,
+        "notes": 11,
+        "textFilled": 0
+      },
+      "QhHlQnkTGEVoARuZ": {
+        "name": "Габриэль Браун",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "R6ZbtFuaOfnZtjp8": {
+        "name": "Джамал Уильямс",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "RDizcCcUF3xvnJ8O": {
+        "name": "Шляхта",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "ROgUAZ0wcUN7aQgY": {
+        "name": "Валентин",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 15,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "RtwsczGz7uIqiRuN": {
+        "name": "Вождь (Alt)",
+        "type": "Mortal",
+        "items": 17,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "SRgL2FTEaSZZyx8d": {
+        "name": "Рашид Стоктон",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 6,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "SwNP24BS0izSJ8Xx": {
+        "name": "Лили Санчес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Szx0Dyo8CyV5kNBQ": {
+        "name": "Кэнди Кейн",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 7,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "TK1w2PjTZTkqSjSA": {
+        "name": "Эмили Райт",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "TwPWy2RUyZ6wquqw": {
+        "name": "Близняшка",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 10,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "Uefd18kyLlT8WpMJ": {
+        "name": "Эстер Рид",
+        "type": "Vampire",
+        "items": 11,
+        "disc": 6,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "Uf9u6hfvzOMwVBw4": {
+        "name": "Сун Ян, «Мудрая Лягушка»",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 13,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "V4DWjr3dVYUmgYGF": {
+        "name": "Джонатан Гарсел",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 7,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "VC2pc302QrBjFFWQ": {
+        "name": "Приа Гупта",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "VEJNkr0Mxo04YhAT": {
+        "name": "Адская гончая (Alt)",
+        "type": "Mortal",
+        "items": 13,
+        "disc": 2,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "WbsgR3DqGkD2guq5": {
+        "name": "Донателло Джованни",
+        "type": "Vampire",
+        "items": 23,
+        "disc": 12,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "WiK8Np5lAVOUbUTd": {
+        "name": "Закари Коэн",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "WmjeZgQIZzaP2Tci": {
+        "name": "Оборотень",
+        "type": "Werewolf",
+        "items": 24,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "WzPy7bvIbd73TVkG": {
+        "name": "Рюрик Ракоши",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 9,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "X8eItIJyWWxd7ZpG": {
+        "name": "Люис Моралес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Xb9TSPRj10cckmgE": {
+        "name": "Дино Черутти",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "Xc4jnFCW7YBu4Nlq": {
+        "name": "Лорд Эфраим Уэйнрайт",
+        "type": "Vampire",
+        "items": 73,
+        "disc": 65,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "Xl6oHRJ0jLAnS4aS": {
+        "name": "Хуан Сальвадор",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "XrHMeZsS6MF3pFt3": {
+        "name": "Артём Франк",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 3,
+        "notes": 10,
+        "textFilled": 0
+      },
+      "Y41P9ickpMcJJPug": {
+        "name": "Джон Граммэр",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 6,
+        "notes": 11,
+        "textFilled": 1
+      },
+      "ZGgcb3D93OgdvJBT": {
+        "name": "Малик Томпсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Ze0FIyiR0ll4EFQp": {
+        "name": "Симон Джексон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "ZezzgWNCbZshsFD0": {
+        "name": "Аделаида Дэвис",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 11,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "ZrmgJvEsQcBpCa3q": {
+        "name": "Донателло Джованни",
+        "type": "Vampire",
+        "items": 23,
+        "disc": 12,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "Zu9MWibBsz4C3lmt": {
+        "name": "Яра Мартинес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "a1g6KUfSoPcIXOdJ": {
+        "name": "Яхмос Чеймберс (Copy)",
+        "type": "Vampire",
+        "items": 26,
+        "disc": 16,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "aHRyyHo9y1rjtV93": {
+        "name": "Генри Чапман",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 5,
+        "notes": 8,
+        "textFilled": 0
+      },
+      "abSzKYq6alOCajRc": {
+        "name": "Билли О'Кэннон",
+        "type": "Vampire",
+        "items": 34,
+        "disc": 5,
+        "notes": 15,
+        "textFilled": 0
+      },
+      "asFQl3j0KNNQRLmD": {
+        "name": "Близняшка",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 10,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "b1TXkbITN1yNLuHD": {
+        "name": "Мазз",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "b1YrAWHg06lPU62r": {
+        "name": "Эбан Бушар",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 9,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "bpISrPljmT7eUGaA": {
+        "name": "Шляхта (Alt 2)",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "dZrRwGHN7XzxOUAg": {
+        "name": "Горгулья 1",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 8,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "dvGtByDZKyeTqgQ8": {
+        "name": "Джезебель",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 15,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "e6UZB7JBne9fncoQ": {
+        "name": "Пенислав Дристаярович",
+        "type": "Vampire",
+        "items": 5,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "f7bkwM2tpTJvvBuk": {
+        "name": "Джон Клэр",
+        "type": "Vampire",
+        "items": 30,
+        "disc": 13,
+        "notes": 11,
+        "textFilled": 0
+      },
+      "fMyzWDfQxTSlWYiH": {
+        "name": "Бэн 10",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 7,
+        "notes": 4,
+        "textFilled": 0
+      },
+      "fNVjEyTL1QZKjKMi": {
+        "name": "Масика Сейнт-Джон",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 17,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "fSfzh4eoX4zzO8M6": {
+        "name": "Хелен Панард",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 14,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "gIaLFCdwRJAupSdv": {
+        "name": "Алан Персон",
+        "type": "Vampire",
+        "items": 28,
+        "disc": 12,
+        "notes": 9,
+        "textFilled": 0
+      },
+      "gXwd6Kl4e9u1RC1t": {
+        "name": "Франсиско Доминго де Полонья",
+        "type": "Vampire",
+        "items": 45,
+        "disc": 36,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "gfSJMRCZc15JDYxr": {
+        "name": "тяжёлая мама",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "hixepfoaqfPUzNkZ": {
+        "name": "Альмиро Суарез",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 16,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "ho8YxtkRBSN1EB4q": {
+        "name": "Байк",
+        "type": "Creature",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "iKm3AxFYz6SKpxn5": {
+        "name": "ганс ланда",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "isPOq6hrUrW5dJHI": {
+        "name": "Без Дансирн",
+        "type": "Vampire",
+        "items": 7,
+        "disc": 2,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "jHoNO4zaQxZLcZ1r": {
+        "name": "Энтони Миллер",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "jTPgGyIUXQe1GLP3": {
+        "name": "Фербрух",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 8,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "jUcRV8zFyvHJnJe1": {
+        "name": "Карлос Альварес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "jUuHJ6FpivTl4aw8": {
+        "name": "Шляхта (Alt)",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "jiFtA34czRDA3tRU": {
+        "name": "Кёрн Вискард фон Дарриер",
+        "type": "Vampire",
+        "items": 107,
+        "disc": 34,
+        "notes": 30,
+        "textFilled": 1
+      },
+      "jouxqsUgQQtA6eF1": {
+        "name": "Иветта Печальная",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 5,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "jqlskebXSokDnWS1": {
+        "name": "Дезмонд Лерой Маккей",
+        "type": "Vampire",
+        "items": 29,
+        "disc": 12,
+        "notes": 11,
+        "textFilled": 1
+      },
+      "k1vpUFrd39rW797W": {
+        "name": "Масика Сейнт-Джон",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 17,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "k6Ab4bUwOSTAFbas": {
+        "name": "Яхмос Чеймберс",
+        "type": "Vampire",
+        "items": 26,
+        "disc": 16,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "kJZnujpLTnlbI7QQ": {
+        "name": "Коннор Мерфи",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "l8sszqifAwLHxL53": {
+        "name": "Мартин Ким",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "lXJy4HRo5egnzskD": {
+        "name": "Аделаида Дэвис",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 11,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "lhOmU2qsldgAHJ1H": {
+        "name": "Джейкоб Хэнсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "mHxC8O8mSnn7betV": {
+        "name": "Monokoleso",
+        "type": "Creature",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "mKeuYq2K2HxA7tw8": {
+        "name": "Без Дансирн",
+        "type": "Vampire",
+        "items": 7,
+        "disc": 2,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "mUoa9Jx70R24uqFy": {
+        "name": "Птенец Бруха",
+        "type": "Vampire",
+        "items": 8,
+        "disc": 5,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "mWQQYv7hZMdSd0xK": {
+        "name": "Жерар Рафен",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 12,
+        "notes": 3,
+        "textFilled": 1
+      },
+      "n8DfxZ92J05jsACL": {
+        "name": "Картер Вандервейден",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 14,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "n8HrcX0i6Z27BJyX": {
+        "name": "123",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "nDGhMZXeW3rU2rsu": {
+        "name": "Оливия Браун",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "nPeKlMFbhyhEkCur": {
+        "name": "Вождь",
+        "type": "Mortal",
+        "items": 17,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "noHsnHUQdhlQeMv4": {
+        "name": "Изабелла Чжан",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "nw4w5Kq7ebJnmsUu": {
+        "name": "Калеброс",
+        "type": "Vampire",
+        "items": 33,
+        "disc": 21,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "nwgKOw5ONLuqeDrB": {
+        "name": "Тео Белл",
+        "type": "Vampire",
+        "items": 32,
+        "disc": 21,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "oBCV0R6emOc6jVT0": {
+        "name": "Кадир Аль-Асмей",
+        "type": "Vampire",
+        "items": 20,
+        "disc": 12,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "oEacz1bn6KGMxh3i": {
+        "name": "Джим Гандер",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "onIH0SREROoScW5f": {
+        "name": "Кэтрин Вайс",
+        "type": "Vampire",
+        "items": 45,
+        "disc": 37,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "pgtpEGPdESlnfbXt": {
+        "name": "Томас Уэллби",
+        "type": "Vampire",
+        "items": 25,
+        "disc": 18,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "prfrWRtyaOUZUAm3": {
+        "name": "Валентин",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 15,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "pz2ASABOGwEdUuaR": {
+        "name": "Александр Иванов",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "rDDqr7yW1WBQDEni": {
+        "name": "Лорд Эфраим Уэйнрайт",
+        "type": "Vampire",
+        "items": 73,
+        "disc": 65,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "rZ1KJdMtYFemG9Hl": {
+        "name": "Ава Джонсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "rlD9QzJignCAK0KG": {
+        "name": "Тёмнов",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "rmRFtsjw1a2ftWPn": {
+        "name": "Джошуа Торрес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "sO8FGL4P3L5P1R7t": {
+        "name": "Рашид Стоктон",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 6,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "sRFvhWJn52MrFCYW": {
+        "name": "Мазз",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "t04DbP6cT2lNhluL": {
+        "name": "So-Sal",
+        "type": "Vampire",
+        "items": 21,
+        "disc": 6,
+        "notes": 15,
+        "textFilled": 1
+      },
+      "t9cv7cFXez132Z9v": {
+        "name": "Птенец Ассамит",
+        "type": "Vampire",
+        "items": 7,
+        "disc": 4,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "tCN1r1YDKSve31MB": {
+        "name": "Томас Артуро",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 7,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "tUVC4QfYtiAX48HM": {
+        "name": "Майкл Невельсон",
+        "type": "Mortal",
+        "items": 2,
+        "disc": 0,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "trnSwjK3ABlMXiZT": {
+        "name": "Аиша Уайт",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 12,
+        "notes": 4,
+        "textFilled": 2
+      },
+      "tu5A0Jn6Yh8mD8rN": {
+        "name": "Марко Руссо",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "uOtBTaDfCoOdiHOt": {
+        "name": "Крид",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 8,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "vN6HOIXY1f57h7g7": {
+        "name": "Птенец Гангрел",
+        "type": "Vampire",
+        "items": 7,
+        "disc": 4,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "vRRfPNCJIvUdMX4E": {
+        "name": "Хелен Панард",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 14,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "vssbylAmdbJaPYYR": {
+        "name": "Сун Ян, «Мудрая Лягушка»",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 13,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "ws2fCImqqjNpDVpG": {
+        "name": "Кривозубич",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 7,
+        "notes": 11,
+        "textFilled": 1
+      },
+      "xCP3x05Icckinyg8": {
+        "name": "Николас Чанг",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "xFeegr1TAcEaQ4PE": {
+        "name": "Дэвид Морган",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 9,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "xl7BW6wEcjRdb102": {
+        "name": "Фербрух",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 8,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "yBUx3xlDHBuQEYBx": {
+        "name": "Сахира Сираж",
+        "type": "Vampire",
+        "items": 26,
+        "disc": 18,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "ygPSI0vgX1pzLgsy": {
+        "name": "Звероподобная шляхта",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "z7GeJ5WXJ5lYZnf9": {
+        "name": "Кэнди Кейн",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 7,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "zCMa6qLm4ISV51gj": {
+        "name": "Звероподобная шляхта (Минибосс)",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "zCzc9weIiMIEegE7": {
+        "name": "Эли Сансарик",
+        "type": "Vampire",
+        "items": 21,
+        "disc": 12,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "zZ7GSjJInqr5sJrL": {
+        "name": "Дино Черутти",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "zeDeN6WJv4IqRpMV": {
+        "name": "Вольф",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 5,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "zk9dHmFCbutoiBxk": {
+        "name": "Шон Даллес",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 4,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "zyVi6GmGkKoUxC81": {
+        "name": "Жерар Рафен",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 12,
+        "notes": 3,
+        "textFilled": 1
+      },
+      "zyuxY7S9pTHBiYFZ": {
+        "name": "Bogatyr",
+        "type": "Vampire",
+        "items": 2,
+        "disc": 0,
+        "notes": 1,
+        "textFilled": 0
+      }
+    }
+  },
+  "published": {
+    "actors": 195,
+    "keys": 2993,
+    "itemsTotal": 2798,
+    "types": {
+      "Vampire": 174,
+      "Mortal": 18,
+      "Werewolf": 1,
+      "Creature": 2
+    },
+    "itemTypes": {
+      "wod.types.disciplinepower": 798,
+      "wod.types.discipline": 455,
+      "wod.types.background": 483,
+      "Melee Weapon": 350,
+      "wod.types.knowledgesecondability": 32,
+      "wod.types.skillsecondability": 32,
+      "wod.types.merit": 105,
+      "wod.types.othertraits": 11,
+      "wod.types.talentsecondability": 10,
+      "wod.types.flaw": 61,
+      "wod.types.expspent": 61,
+      "wod.types.expgained": 37,
+      "wod.types.disciplinepath": 61,
+      "wod.types.disciplinepathpower": 235,
+      "wod.types.ritual": 25,
+      "Ranged Weapon": 9,
+      "Armor": 6,
+      "attribute_buff": 16,
+      "attribute_diff": 8,
+      "wod.types.device": 1,
+      "wod.types.bloodbound": 2
+    },
+    "withDisc": 135,
+    "withNotesItems": 126,
+    "withNotesText": 111,
+    "discItems": 1574,
+    "noteItems": 662,
+    "actorsWithItems": 142,
+    "perActor": {
+      "0RizBnzWQm0p15Vj": {
+        "name": "hong lu",
+        "type": "Vampire",
+        "items": 5,
+        "disc": 5,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "0Rw1rLl87mdfnJms": {
+        "name": "Элизабет Хорсманден «Марлена»",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "1H2UbQgcR1QPnNVH": {
+        "name": "Мия Гонсалес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "1M4zpB2de0A3m3d7": {
+        "name": "Жанна Невельсон",
+        "type": "Mortal",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "24ftLe3Ipch0A0Ji": {
+        "name": "Диана Вик",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 7,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "25lcH76EbmnkZa6V": {
+        "name": "Джулия Мартинес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "3JlL0fvI18Od2or8": {
+        "name": "Майкл Невельсон",
+        "type": "Mortal",
+        "items": 2,
+        "disc": 0,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "49Kbac7CRjqIUAts": {
+        "name": "Крид",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 8,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "4HKSfwtw2XYY55tu": {
+        "name": "Матео Флорес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "4Zm4L6YmDs8rBQ2e": {
+        "name": "Этан О'Коннор",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "4hz4bexszQU26ogt": {
+        "name": "Тэйшон Кёрнс",
+        "type": "Vampire",
+        "items": 9,
+        "disc": 4,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "4tRhY7NzS1wjSHUt": {
+        "name": "Аргус",
+        "type": "Mortal",
+        "items": 19,
+        "disc": 6,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "567Gt5Bh10gi3K11": {
+        "name": "Ноа Уокер",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "5BA0GPByTBMLdi5H": {
+        "name": "Джезебель",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 15,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "5DSK76KJarktAreZ": {
+        "name": "Джерри Смит",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 4,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "5rF0TJIhE2HyLMXF": {
+        "name": "Босс Каллихан",
+        "type": "Vampire",
+        "items": 25,
+        "disc": 16,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "6V0EIhv1MvfDXG5b": {
+        "name": "Натан Харрис",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "6mo6gQpM59uDZ14X": {
+        "name": "Майк Росс",
+        "type": "Vampire",
+        "items": 28,
+        "disc": 13,
+        "notes": 9,
+        "textFilled": 0
+      },
+      "75nTobM0Zfr6WPIu": {
+        "name": "Дэвид Рамирес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "7Ojo2Hm8lZ0wl8ZD": {
+        "name": "Томас Артуро",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 7,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "7jZs2yCThugLVb1p": {
+        "name": "Белль Экитон",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 5,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "7xqswRxfwfaHdR7O": {
+        "name": "Карл Йохансен",
+        "type": "Vampire",
+        "items": 37,
+        "disc": 30,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "8NgVNzE0mfL65XR6": {
+        "name": "Валерия Мартинес",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 8,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "8WfE5nI9wmpagzom": {
+        "name": "вась",
+        "type": "Vampire",
+        "items": 9,
+        "disc": 3,
+        "notes": 6,
+        "textFilled": 0
+      },
+      "90ncEg9V8wNIDKAf": {
+        "name": "Топкэт (Copy)",
+        "type": "Mortal",
+        "items": 11,
+        "disc": 6,
+        "notes": 3,
+        "textFilled": 1
+      },
+      "95nfeyKXOYAi5pOD": {
+        "name": "Эшлинг Стёрбридж",
+        "type": "Vampire",
+        "items": 61,
+        "disc": 49,
+        "notes": 9,
+        "textFilled": 1
+      },
+      "99LhkkHgUWGTfS6g": {
+        "name": "пидор 1",
+        "type": "Vampire",
+        "items": 2,
+        "disc": 2,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "A6QQTDqtG41PJq6v": {
+        "name": "Винс Черутти",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 7,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "AK15WnZxsSpVFqE3": {
+        "name": "Джим Гандер (Copy)",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "AZpH1J1W5JxjZUNp": {
+        "name": "Белль Экитон (Copy)",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 5,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "AjZ1CB9nlqU4OXDU": {
+        "name": "Босс Каллихан",
+        "type": "Vampire",
+        "items": 25,
+        "disc": 16,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "B48A9x5g1fIPaOMD": {
+        "name": "Эугенио Эстевес",
+        "type": "Vampire",
+        "items": 57,
+        "disc": 45,
+        "notes": 9,
+        "textFilled": 1
+      },
+      "BBSssovZb4w5XExN": {
+        "name": "Тэйшон Кёрнс",
+        "type": "Vampire",
+        "items": 9,
+        "disc": 4,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "BDGBchSLEyzwYGt4": {
+        "name": "Ариа Ким",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "BUAcswPAEKut2Ouh": {
+        "name": "Оскар Вильяреаль",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "BcAjhiiis1SL92yU": {
+        "name": "Кэтрин Вайс",
+        "type": "Vampire",
+        "items": 45,
+        "disc": 37,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "BlfQl8ZTsDi260jn": {
+        "name": "пидор 2",
+        "type": "Vampire",
+        "items": 4,
+        "disc": 3,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "CH03Y02WsGFpEimQ": {
+        "name": "Райан Джеймс",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "CVEYEF3DWImmWWU0": {
+        "name": "Птенец Тзимисце",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 6,
+        "notes": 1,
+        "textFilled": 0
+      },
+      "CuLB63OnDP3nb9lG": {
+        "name": "Горгулья 2",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 8,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "DBJ4hy0f1bc9ZuNp": {
+        "name": "Калеброс",
+        "type": "Vampire",
+        "items": 33,
+        "disc": 21,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "DZcuxFlfHlI9fQDs": {
+        "name": "Лобанов",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Dajx9qEVnyDZqwKk": {
+        "name": "Лиам Андерсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Dnqqj3OtlcxpZ9sV": {
+        "name": "Эстер Рид",
+        "type": "Vampire",
+        "items": 11,
+        "disc": 6,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "DyHj1nxjx1g3EHkG": {
+        "name": "Гебель Фон Штирлиц",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 1,
+        "notes": 9,
+        "textFilled": 0
+      },
+      "EF0rZJhKNYhl2W2W": {
+        "name": "София Ли",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "EMfI4yqpVraxxkBO": {
+        "name": "Джейкоб Хэнсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "ES37e1dE1op3y72O": {
+        "name": "Стивен Кларк",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 11,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "Ew41sW9UFL1S9xzZ": {
+        "name": "Николас Ортис",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "F77sMyk2KIWkyY3P": {
+        "name": "Джонатан Гарсел",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 7,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "FGiYD2d9fj2cdsgK": {
+        "name": "Адская гончая",
+        "type": "Mortal",
+        "items": 13,
+        "disc": 2,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "FXI55QzOTHFBPLmq": {
+        "name": "Стивен Кларк",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 11,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "FeKKKHTT13A2uYXd": {
+        "name": "Николас Чанг",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "GxEemTNU1wbUNZFf": {
+        "name": "Бенджамин Ричардс",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "H0fr1FcXAIby8ISB": {
+        "name": "Варя Корлов",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 16,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "Hq30uo8tIKCtwG1t": {
+        "name": "Рюрик Ракоши",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 9,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "IHpXKH5fq7HkwqRI": {
+        "name": "Леонардо Маркес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "InXIUkLAtTryQTaV": {
+        "name": "Филипп Беннет",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "KZXLGGHmjvlDKmgz": {
+        "name": "sutener pidor",
+        "type": "Vampire",
+        "items": 4,
+        "disc": 4,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "KqbRpVcNvVeltp8V": {
+        "name": "Кадир Аль-Асмей",
+        "type": "Vampire",
+        "items": 20,
+        "disc": 12,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "LAJBPCwpkBuoCe0d": {
+        "name": "Тео Белл",
+        "type": "Vampire",
+        "items": 32,
+        "disc": 21,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "LF937HCorU59kqBp": {
+        "name": "Дэвид Морган",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 9,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "LOk15APXdYa17482": {
+        "name": "Иветта Печальная",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 5,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "LuYj8vJkAKvFAskb": {
+        "name": "Франсиско Доминго де Полонья",
+        "type": "Vampire",
+        "items": 45,
+        "disc": 36,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "MLRFn92OtrGPF1Aw": {
+        "name": "Эшлинг Стёрбридж",
+        "type": "Vampire",
+        "items": 61,
+        "disc": 49,
+        "notes": 9,
+        "textFilled": 1
+      },
+      "MPYZNnbJL2YL6RuR": {
+        "name": "Илайджа Смит",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "MRrVdSvsZHVQa9ks": {
+        "name": "Вкид",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 4,
+        "notes": 3,
+        "textFilled": 0
+      },
+      "MpBJuaVfSSO40ssu": {
+        "name": "Бобби Прайд",
+        "type": "Mortal",
+        "items": 1,
+        "disc": 0,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "N5XEbghPUDnpZJzF": {
+        "name": "Бобби Прайд",
+        "type": "Mortal",
+        "items": 1,
+        "disc": 0,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "NAazd1ziRbEi5u9z": {
+        "name": "Жанна Невельсон",
+        "type": "Mortal",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "NBjUFww2nAv6VkYe": {
+        "name": "Винс Черутти",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 7,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "NDM89mGyACzbxg6B": {
+        "name": "Александр Чой",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "NDxNkRzn1oypydl8": {
+        "name": "Топкэт",
+        "type": "Mortal",
+        "items": 11,
+        "disc": 6,
+        "notes": 3,
+        "textFilled": 1
+      },
+      "NXkREKAEhfClCJ51": {
+        "name": "Чижик",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 10,
+        "textFilled": 1
+      },
+      "NaZ7JwXU53MqUZas": {
+        "name": "Вампир",
+        "type": "Vampire",
+        "items": 1,
+        "disc": 1,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "NphIVLvawtnYzkIG": {
+        "name": "Тобиас Грэй",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "OqiNWiWc9H0ArlIn": {
+        "name": "Картер Вандервейден",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 14,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "OxDb5Wzu2GicTPL7": {
+        "name": "Грейс Ким",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "PSqSXtbvYS5OnuNi": {
+        "name": "Эугенио Эстевес",
+        "type": "Vampire",
+        "items": 57,
+        "disc": 45,
+        "notes": 9,
+        "textFilled": 1
+      },
+      "PptdVY9CZJZVCrL8": {
+        "name": "Эмма Дэвис",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Q7K1gE9Bti9TPzrO": {
+        "name": "Элизабет Хорсманден «Марлена»",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "QOHhzUI0aqDgaqLW": {
+        "name": "Тирон Картер",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "QR2cclxtrw08R8yT": {
+        "name": "Диана Вик",
+        "type": "Vampire",
+        "items": 10,
+        "disc": 7,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "QYyugSvmUd8CZlYm": {
+        "name": "ЧМОргенштерн алишероW.I.T.C.H.",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 7,
+        "notes": 11,
+        "textFilled": 0
+      },
+      "QhHlQnkTGEVoARuZ": {
+        "name": "Габриэль Браун",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "R6ZbtFuaOfnZtjp8": {
+        "name": "Джамал Уильямс",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "RDizcCcUF3xvnJ8O": {
+        "name": "Шляхта",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "ROgUAZ0wcUN7aQgY": {
+        "name": "Валентин",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 15,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "RtwsczGz7uIqiRuN": {
+        "name": "Вождь (Alt)",
+        "type": "Mortal",
+        "items": 17,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "SRgL2FTEaSZZyx8d": {
+        "name": "Рашид Стоктон",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 6,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "SwNP24BS0izSJ8Xx": {
+        "name": "Лили Санчес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Szx0Dyo8CyV5kNBQ": {
+        "name": "Кэнди Кейн",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 7,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "TK1w2PjTZTkqSjSA": {
+        "name": "Эмили Райт",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "TwPWy2RUyZ6wquqw": {
+        "name": "Близняшка",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 10,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "Uefd18kyLlT8WpMJ": {
+        "name": "Эстер Рид",
+        "type": "Vampire",
+        "items": 11,
+        "disc": 6,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "Uf9u6hfvzOMwVBw4": {
+        "name": "Сун Ян, «Мудрая Лягушка»",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 13,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "V4DWjr3dVYUmgYGF": {
+        "name": "Джонатан Гарсел",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 7,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "VC2pc302QrBjFFWQ": {
+        "name": "Приа Гупта",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "VEJNkr0Mxo04YhAT": {
+        "name": "Адская гончая (Alt)",
+        "type": "Mortal",
+        "items": 13,
+        "disc": 2,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "WbsgR3DqGkD2guq5": {
+        "name": "Донателло Джованни",
+        "type": "Vampire",
+        "items": 23,
+        "disc": 12,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "WiK8Np5lAVOUbUTd": {
+        "name": "Закари Коэн",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "WmjeZgQIZzaP2Tci": {
+        "name": "Оборотень",
+        "type": "Werewolf",
+        "items": 24,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "WzPy7bvIbd73TVkG": {
+        "name": "Рюрик Ракоши",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 9,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "X8eItIJyWWxd7ZpG": {
+        "name": "Люис Моралес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Xb9TSPRj10cckmgE": {
+        "name": "Дино Черутти",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "Xc4jnFCW7YBu4Nlq": {
+        "name": "Лорд Эфраим Уэйнрайт",
+        "type": "Vampire",
+        "items": 73,
+        "disc": 65,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "Xl6oHRJ0jLAnS4aS": {
+        "name": "Хуан Сальвадор",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "XrHMeZsS6MF3pFt3": {
+        "name": "Артём Франк",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 3,
+        "notes": 10,
+        "textFilled": 0
+      },
+      "Y41P9ickpMcJJPug": {
+        "name": "Джон Граммэр",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 6,
+        "notes": 11,
+        "textFilled": 1
+      },
+      "ZGgcb3D93OgdvJBT": {
+        "name": "Малик Томпсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "Ze0FIyiR0ll4EFQp": {
+        "name": "Симон Джексон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "ZezzgWNCbZshsFD0": {
+        "name": "Аделаида Дэвис",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 11,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "ZrmgJvEsQcBpCa3q": {
+        "name": "Донателло Джованни",
+        "type": "Vampire",
+        "items": 23,
+        "disc": 12,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "Zu9MWibBsz4C3lmt": {
+        "name": "Яра Мартинес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "a1g6KUfSoPcIXOdJ": {
+        "name": "Яхмос Чеймберс (Copy)",
+        "type": "Vampire",
+        "items": 26,
+        "disc": 16,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "aHRyyHo9y1rjtV93": {
+        "name": "Генри Чапман",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 5,
+        "notes": 8,
+        "textFilled": 0
+      },
+      "abSzKYq6alOCajRc": {
+        "name": "Билли О'Кэннон",
+        "type": "Vampire",
+        "items": 34,
+        "disc": 5,
+        "notes": 15,
+        "textFilled": 0
+      },
+      "asFQl3j0KNNQRLmD": {
+        "name": "Близняшка",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 10,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "b1TXkbITN1yNLuHD": {
+        "name": "Мазз",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "b1YrAWHg06lPU62r": {
+        "name": "Эбан Бушар",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 9,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "bpISrPljmT7eUGaA": {
+        "name": "Шляхта (Alt 2)",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "dZrRwGHN7XzxOUAg": {
+        "name": "Горгулья 1",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 8,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "dvGtByDZKyeTqgQ8": {
+        "name": "Джезебель",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 15,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "e6UZB7JBne9fncoQ": {
+        "name": "Пенислав Дристаярович",
+        "type": "Vampire",
+        "items": 5,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "f7bkwM2tpTJvvBuk": {
+        "name": "Джон Клэр",
+        "type": "Vampire",
+        "items": 30,
+        "disc": 13,
+        "notes": 11,
+        "textFilled": 0
+      },
+      "fMyzWDfQxTSlWYiH": {
+        "name": "Бэн 10",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 7,
+        "notes": 4,
+        "textFilled": 0
+      },
+      "fNVjEyTL1QZKjKMi": {
+        "name": "Масика Сейнт-Джон",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 17,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "fSfzh4eoX4zzO8M6": {
+        "name": "Хелен Панард",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 14,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "gIaLFCdwRJAupSdv": {
+        "name": "Алан Персон",
+        "type": "Vampire",
+        "items": 28,
+        "disc": 12,
+        "notes": 9,
+        "textFilled": 0
+      },
+      "gXwd6Kl4e9u1RC1t": {
+        "name": "Франсиско Доминго де Полонья",
+        "type": "Vampire",
+        "items": 45,
+        "disc": 36,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "gfSJMRCZc15JDYxr": {
+        "name": "тяжёлая мама",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "hixepfoaqfPUzNkZ": {
+        "name": "Альмиро Суарез",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 16,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "ho8YxtkRBSN1EB4q": {
+        "name": "Байк",
+        "type": "Creature",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "iKm3AxFYz6SKpxn5": {
+        "name": "ганс ланда",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "isPOq6hrUrW5dJHI": {
+        "name": "Без Дансирн",
+        "type": "Vampire",
+        "items": 7,
+        "disc": 2,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "jHoNO4zaQxZLcZ1r": {
+        "name": "Энтони Миллер",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "jTPgGyIUXQe1GLP3": {
+        "name": "Фербрух",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 8,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "jUcRV8zFyvHJnJe1": {
+        "name": "Карлос Альварес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "jUuHJ6FpivTl4aw8": {
+        "name": "Шляхта (Alt)",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "jiFtA34czRDA3tRU": {
+        "name": "Кёрн Вискард фон Дарриер",
+        "type": "Vampire",
+        "items": 107,
+        "disc": 34,
+        "notes": 30,
+        "textFilled": 1
+      },
+      "jouxqsUgQQtA6eF1": {
+        "name": "Иветта Печальная",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 5,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "jqlskebXSokDnWS1": {
+        "name": "Дезмонд Лерой Маккей",
+        "type": "Vampire",
+        "items": 29,
+        "disc": 12,
+        "notes": 11,
+        "textFilled": 1
+      },
+      "k1vpUFrd39rW797W": {
+        "name": "Масика Сейнт-Джон",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 17,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "k6Ab4bUwOSTAFbas": {
+        "name": "Яхмос Чеймберс",
+        "type": "Vampire",
+        "items": 26,
+        "disc": 16,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "kJZnujpLTnlbI7QQ": {
+        "name": "Коннор Мерфи",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "l8sszqifAwLHxL53": {
+        "name": "Мартин Ким",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "lXJy4HRo5egnzskD": {
+        "name": "Аделаида Дэвис",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 11,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "lhOmU2qsldgAHJ1H": {
+        "name": "Джейкоб Хэнсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "mHxC8O8mSnn7betV": {
+        "name": "Monokoleso",
+        "type": "Creature",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "mKeuYq2K2HxA7tw8": {
+        "name": "Без Дансирн",
+        "type": "Vampire",
+        "items": 7,
+        "disc": 2,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "mUoa9Jx70R24uqFy": {
+        "name": "Птенец Бруха",
+        "type": "Vampire",
+        "items": 8,
+        "disc": 5,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "mWQQYv7hZMdSd0xK": {
+        "name": "Жерар Рафен",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 12,
+        "notes": 3,
+        "textFilled": 1
+      },
+      "n8DfxZ92J05jsACL": {
+        "name": "Картер Вандервейден",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 14,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "n8HrcX0i6Z27BJyX": {
+        "name": "123",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "nDGhMZXeW3rU2rsu": {
+        "name": "Оливия Браун",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "nPeKlMFbhyhEkCur": {
+        "name": "Вождь",
+        "type": "Mortal",
+        "items": 17,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "noHsnHUQdhlQeMv4": {
+        "name": "Изабелла Чжан",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "nw4w5Kq7ebJnmsUu": {
+        "name": "Калеброс",
+        "type": "Vampire",
+        "items": 33,
+        "disc": 21,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "nwgKOw5ONLuqeDrB": {
+        "name": "Тео Белл",
+        "type": "Vampire",
+        "items": 32,
+        "disc": 21,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "oBCV0R6emOc6jVT0": {
+        "name": "Кадир Аль-Асмей",
+        "type": "Vampire",
+        "items": 20,
+        "disc": 12,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "oEacz1bn6KGMxh3i": {
+        "name": "Джим Гандер",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "onIH0SREROoScW5f": {
+        "name": "Кэтрин Вайс",
+        "type": "Vampire",
+        "items": 45,
+        "disc": 37,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "pgtpEGPdESlnfbXt": {
+        "name": "Томас Уэллби",
+        "type": "Vampire",
+        "items": 25,
+        "disc": 18,
+        "notes": 4,
+        "textFilled": 1
+      },
+      "prfrWRtyaOUZUAm3": {
+        "name": "Валентин",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 15,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "pz2ASABOGwEdUuaR": {
+        "name": "Александр Иванов",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "rDDqr7yW1WBQDEni": {
+        "name": "Лорд Эфраим Уэйнрайт",
+        "type": "Vampire",
+        "items": 73,
+        "disc": 65,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "rZ1KJdMtYFemG9Hl": {
+        "name": "Ава Джонсон",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "rlD9QzJignCAK0KG": {
+        "name": "Тёмнов",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "rmRFtsjw1a2ftWPn": {
+        "name": "Джошуа Торрес",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "sO8FGL4P3L5P1R7t": {
+        "name": "Рашид Стоктон",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 6,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "sRFvhWJn52MrFCYW": {
+        "name": "Мазз",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 6,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "t04DbP6cT2lNhluL": {
+        "name": "So-Sal",
+        "type": "Vampire",
+        "items": 21,
+        "disc": 6,
+        "notes": 15,
+        "textFilled": 1
+      },
+      "t9cv7cFXez132Z9v": {
+        "name": "Птенец Ассамит",
+        "type": "Vampire",
+        "items": 7,
+        "disc": 4,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "tCN1r1YDKSve31MB": {
+        "name": "Томас Артуро",
+        "type": "Vampire",
+        "items": 15,
+        "disc": 7,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "tUVC4QfYtiAX48HM": {
+        "name": "Майкл Невельсон",
+        "type": "Mortal",
+        "items": 2,
+        "disc": 0,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "trnSwjK3ABlMXiZT": {
+        "name": "Аиша Уайт",
+        "type": "Vampire",
+        "items": 16,
+        "disc": 12,
+        "notes": 4,
+        "textFilled": 2
+      },
+      "tu5A0Jn6Yh8mD8rN": {
+        "name": "Марко Руссо",
+        "type": "Vampire",
+        "items": 0,
+        "disc": 0,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "uOtBTaDfCoOdiHOt": {
+        "name": "Крид",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 8,
+        "notes": 1,
+        "textFilled": 1
+      },
+      "vN6HOIXY1f57h7g7": {
+        "name": "Птенец Гангрел",
+        "type": "Vampire",
+        "items": 7,
+        "disc": 4,
+        "notes": 0,
+        "textFilled": 0
+      },
+      "vRRfPNCJIvUdMX4E": {
+        "name": "Хелен Панард",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 14,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "vssbylAmdbJaPYYR": {
+        "name": "Сун Ян, «Мудрая Лягушка»",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 13,
+        "notes": 8,
+        "textFilled": 1
+      },
+      "ws2fCImqqjNpDVpG": {
+        "name": "Кривозубич",
+        "type": "Vampire",
+        "items": 19,
+        "disc": 7,
+        "notes": 11,
+        "textFilled": 1
+      },
+      "xCP3x05Icckinyg8": {
+        "name": "Николас Чанг",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "xFeegr1TAcEaQ4PE": {
+        "name": "Дэвид Морган",
+        "type": "Vampire",
+        "items": 12,
+        "disc": 9,
+        "notes": 0,
+        "textFilled": 1
+      },
+      "xl7BW6wEcjRdb102": {
+        "name": "Фербрух",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 8,
+        "notes": 2,
+        "textFilled": 1
+      },
+      "yBUx3xlDHBuQEYBx": {
+        "name": "Сахира Сираж",
+        "type": "Vampire",
+        "items": 26,
+        "disc": 18,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "ygPSI0vgX1pzLgsy": {
+        "name": "Звероподобная шляхта",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "z7GeJ5WXJ5lYZnf9": {
+        "name": "Кэнди Кейн",
+        "type": "Vampire",
+        "items": 17,
+        "disc": 7,
+        "notes": 7,
+        "textFilled": 1
+      },
+      "zCMa6qLm4ISV51gj": {
+        "name": "Звероподобная шляхта (Минибосс)",
+        "type": "Mortal",
+        "items": 16,
+        "disc": 4,
+        "notes": 2,
+        "textFilled": 0
+      },
+      "zCzc9weIiMIEegE7": {
+        "name": "Эли Сансарик",
+        "type": "Vampire",
+        "items": 21,
+        "disc": 12,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "zZ7GSjJInqr5sJrL": {
+        "name": "Дино Черутти",
+        "type": "Vampire",
+        "items": 13,
+        "disc": 5,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "zeDeN6WJv4IqRpMV": {
+        "name": "Вольф",
+        "type": "Vampire",
+        "items": 14,
+        "disc": 5,
+        "notes": 6,
+        "textFilled": 1
+      },
+      "zk9dHmFCbutoiBxk": {
+        "name": "Шон Даллес",
+        "type": "Vampire",
+        "items": 24,
+        "disc": 4,
+        "notes": 5,
+        "textFilled": 1
+      },
+      "zyVi6GmGkKoUxC81": {
+        "name": "Жерар Рафен",
+        "type": "Vampire",
+        "items": 18,
+        "disc": 12,
+        "notes": 3,
+        "textFilled": 1
+      },
+      "zyuxY7S9pTHBiYFZ": {
+        "name": "Bogatyr",
+        "type": "Vampire",
+        "items": 2,
+        "disc": 0,
+        "notes": 1,
+        "textFilled": 0
+      }
+    }
+  }
+}
