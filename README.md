@@ -1,20 +1,36 @@
 # Goldwater cuckold
 
+> ## Установка последней версии — 4.0.0
+>
+> **Setup → Game Worlds → Install World → Manifest URL**, вставьте:
+>
+> ```
+> https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/latest/download/world.json
+> ```
+>
+> [Релиз 4.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v4.0.0) ·
+> [все предыдущие версии и их Manifest URL](#все-версии)
+
 Игровой мир для **Foundry Virtual Tabletop V12** по системе **World of Darkness**: Нью-Йорк,
 Камарилья, Анархи, Шабаш, ночные клубы, особняки и подземки.
 
-В релизе **3.9.0** — мир с **12 сценами** и **195 акторами**, полностью самодостаточный: все фоны,
-портреты и токены лежат внутри архива мира и модуля ассетов. 3.9.0 исправляет **вечную загрузку
-мира на хостинге**: картинки, вставленные в листы персонажей, хранились внутри документов как
-base64 и раздували коллекцию актёров до **174 МБ**; при входе игрока сервер отдавал эту коллекцию
-одним пакетом, падал и возвращался в Setup, а клиент навсегда оставался на экране загрузки.
-Теперь те же картинки вынесены в файлы, данные мира занимают **6,8 МБ**, а листы не изменились ни
-на символ. Из плейлиста **City Sounds** убраны все треки, кроме **City Sounds 1** и **City Sounds 2**
-(минус ~709 МБ в архиве ассетов).
+В релизе **4.0.0** — **11 сцен** и **215 акторов**, включая новую папку **«Random asspull → Население»**
+с 22 готовыми смертными. Главное: убран поток ошибок `chat-portrait | Impossible to get message user`.
+Модуль Chat Portrait пишет её на каждое сообщение, автор которого удалён из мира; после чистки
+аккаунтов таких сообщений было 63, и ошибка повторялась при каждом открытии чата. В 4.0.0 все
+осиротевшие сообщения переназначены ГМу, приватные ответы удалённым аккаунтам очищены.
 
-3.8.0 убрала поток ошибок `chat-portrait | Impossible to get message user` при запуске и загрузила
-полный лист **Пенислава Дристаяровича** (характеристики, дисциплины, биография, достоинства и
-недостатки).
+Состав игроков приведён к шести аккаунтам, у четырёх ключевых персонажей выставлены владельцы,
+персонажи из `Игрочки → old(cuck)` перенесены в `(cuck)old → игрочки`, Джону Клэру поставлен
+портрет `token_logo.png`, прежние персонажи `Random asspull` убраны в его папку `old`.
+Подробности — [docs/RELEASE-NOTES-4.0.0.md](docs/RELEASE-NOTES-4.0.0.md).
+
+3.9.0 исправила **вечную загрузку мира на хостинге**: картинки, вставленные в листы персонажей,
+хранились внутри документов как base64 и раздували коллекцию актёров до **174 МБ**. Теперь они
+вынесены в файлы, данные мира занимают **6,8 МБ**, а листы не изменились ни на символ. Из плейлиста
+**City Sounds** убраны все треки, кроме **City Sounds 1** и **City Sounds 2** (минус ~709 МБ в архиве
+ассетов).
+
 Токены — библиотека **New York by Night**, круглые портретные варианты подключены через
 **Token Variant Art** отдельно от квадратных портретов актёров. Снег удалён со всех сцен, облака
 и туман сохранены; FXMaster необязателен и отключается в Manage Modules.
@@ -31,7 +47,7 @@ base64 и раздували коллекцию актёров до **174 МБ**
 
 ## Установка
 
-Актуальная версия — **3.9.0**. Вставьте этот Manifest URL в Foundry:
+Актуальная версия — **4.0.0**. Вставьте этот Manifest URL в Foundry:
 **Setup → Game Worlds → Install World → Manifest URL**:
 
 ```
@@ -48,7 +64,8 @@ https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases
 
 | Версия | Manifest URL для установки | Релиз |
 |---|---|---|
-| **3.9.0** (актуальная) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.9.0/world.json) | [v3.9.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.9.0) |
+| **4.0.0** (актуальная) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v4.0.0/world.json) | [v4.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v4.0.0) |
+| 3.9.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.9.0/world.json) | [v3.9.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.9.0) |
 | 3.8.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.8.0/world.json) | [v3.8.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.8.0) |
 | 3.7.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.7.0/world.json) | [v3.7.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.7.0) |
 | 3.6.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.6.0/world.json) | [v3.6.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.6.0) |
@@ -59,6 +76,9 @@ https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases
 | 3.1.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.1.0/world.json) | [v3.1.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.1.0) |
 | 3.0.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.0.0/world.json) | [v3.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.0.0) |
 | 2.0.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v2.0.0/world.json) | [v2.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v2.0.0) |
+| 1.1.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.1.0/world.json) | [v1.1.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v1.1.0) |
+| 1.0.1 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.0.1/world.json) | [v1.0.1](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v1.0.1) |
+| 1.0.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.0.0/world.json) | [v1.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v1.0.0) |
 
 Старые версии оставлены для совместимости; обновляться с них можно обычным **Update** у мира в
 Setup, Manifest URL при этом не меняется.
@@ -99,21 +119,22 @@ Setup, Manifest URL при этом не меняется.
 
 ## Сцены
 
-В мире осталось 12 сцен — те, чьи фоны можно законно распространять и которые действительно
+В мире осталось 11 сцен — те, чьи фоны можно законно распространять и которые действительно
 находятся внутри сборки:
 
 | Показатель | Значение |
 |---|---:|
-| Сцен | 12 |
+| Сцен | 11 |
 | Стены | 869 |
 | Двери (в т.ч. секретные) | 223 (91) |
-| Источники света | 589 |
+| Источники света | 585 |
 | Токены на сценах | 18 |
 | Заметки | 62 |
 | Тайлы | 17 |
 
 Сохранены: `New York` (карта и видео-версия), `New York 2`, `New York (old)`, `Манхатан`,
-`Манхатан (Copy)`, `Title Screen`, `Vegas`, `capella` и три этажа «Заброшенного особняка».
+`Манхатан (Copy)`, `Title Screen`, `capella` и три этажа «Заброшенного особняка». Сцена `Vegas`
+удалена в 4.0.0.
 Полная таблица — [docs/SCENES.md](docs/SCENES.md), история удаления — в отчёте релиза.
 
 Удалены 53 сцены на картах Tom Cartos (платный контент, лицензия запрещает распространение, а без
@@ -122,8 +143,10 @@ Setup, Manifest URL при этом не меняется.
 
 ## Токены и Token Variant Art
 
-195 Actor Documents. В 3.3.0 добавлены токены шляхты, Моргена, пяти персонажей из `(cuck)old`,
-четыре сменных top-down варианта Кёрна и круглые портреты Brute Squad.
+215 Actor Documents. В 4.0.0 добавлены 22 смертных из папки **«Население»** — у каждого top-down
+токен (основной), чёрно-белый квадратный портрет и круглая портретная версия для Token Variant Art.
+В 3.3.0 добавлены токены шляхты, Моргена, пяти персонажей из `(cuck)old`, четыре сменных top-down
+варианта Кёрна и круглые портреты Brute Squad.
 Основной токен — нейтральный вариант без оружия (`_noitems` / `_noweapon`), если он есть в библиотеке.
 
 Портрет актёра (`img`, квадратная картинка в списке актёров) и портретный вариант токена
