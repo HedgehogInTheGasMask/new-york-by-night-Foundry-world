@@ -25,13 +25,15 @@ const dosTime = (d) => {
   return { time, date };
 };
 
-export function makeZip(outFile, rootDir, { prefix = '' } = {}) {
+export function makeZip(outFile, rootDir, { prefix = '', exclude = null } = {}) {
   const entries = [];
+  const skip = (rel) => !!exclude && exclude(rel);
   const walk = (dir, relBase) => {
     for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
       const full = path.join(dir, e.name);
       if (e.name === 'LOCK') continue;   // LevelDB runtime lock, never shipped
       const rel = relBase ? `${relBase}/${e.name}` : e.name;
+      if (skip(rel)) continue;
       if (e.isDirectory()) { entries.push({ dir: true, rel }); walk(full, rel); }
       else entries.push({ dir: false, rel, full });
     }
