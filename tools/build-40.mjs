@@ -18,6 +18,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { ClassicLevel } from 'classic-level';
 import { NPCS } from './npc-40.mjs';
+import { SLENDER } from './slender-40.mjs';
 
 const APPLY = process.argv.includes('--apply');
 const SRC = path.resolve('build/world-v39');
@@ -40,6 +41,7 @@ const FOLDER_OLD_CUCK = 'zHHYhkWEQ7aw4SfK'; // Игрочки > old(cuck)
 const FOLDER_RANDOM = 'xSiSUzyakrVWThR8';
 const FOLDER_RANDOM_OLD = 'randomOldFolder1';
 const FOLDER_NASELENIE = 'naselenieFolder1';
+const FOLDER_OTHER = 'q2Qi1KoHg8CTetFg'; // NPC > Other
 const DELETE_SCENE = 'DM0FIMPv4RVkTL5b';
 
 const now = Date.now();
@@ -61,6 +63,7 @@ if (!APPLY) {
 console.log(`copying ${SRC} -> ${DST}`);
 fs.rmSync(DST, { recursive: true, force: true });
 fs.cpSync(SRC, DST, { recursive: true });
+fs.cpSync(path.resolve('build/slender-assets'), path.join(DST, 'assets', 'slender'), { recursive: true });
 
 // ---------------------------------------------------------------- users
 {
@@ -270,6 +273,119 @@ function folderDoc(id, name, parent) {
     batch.put(`!actors!${a._id}`, JSON.stringify(a));
     created.push([a._id, npc.name]);
   });
+
+  // Slender Man -> NPC > Other
+  {
+    const tpl = docs.get('zyuxY7S9pTHBiYFZ'); // Vampire template
+    if (!tpl) throw new Error('missing vampire template');
+    const a = JSON.parse(JSON.stringify(tpl));
+    a._id = rnd(16);
+    a.name = SLENDER.name;
+    a.type = 'Vampire';
+    a.folder = FOLDER_OTHER;
+    a.sort = 500000;
+    a.img = `worlds/${WORLD_ID}/assets/slender/portraits/slenderman.jpg`;
+    a.effects = [];
+    a.ownership = { default: 0, [GM]: 3 };
+    a.items = [];
+    a.flags = {
+      'token-variants': {
+        variants: [
+          { imgSrc: `worlds/${WORLD_ID}/assets/slender/tokens/slenderman.png`, names: [SLENDER.name] },
+          { imgSrc: `worlds/${WORLD_ID}/assets/slender/tokens/slenderman_plain.png`, names: [`${SLENDER.name} (без щупалец)`] },
+          { imgSrc: `worlds/${WORLD_ID}/assets/slender/portraits-token/slenderman.png`, names: [SLENDER.name] },
+        ],
+      },
+    };
+    a.prototypeToken = JSON.parse(JSON.stringify(tpl.prototypeToken));
+    a.prototypeToken.name = SLENDER.name;
+    a.prototypeToken.texture.src = `worlds/${WORLD_ID}/assets/slender/tokens/slenderman.png`;
+    a.prototypeToken.randomImg = false;
+    a.prototypeToken.width = 1;
+    a.prototypeToken.height = 2;
+    a.prototypeToken.bar1 = { attribute: 'traits.health.totalhealthlevels' };
+    a.prototypeToken.flags = { 'token-variants': { randomImgDefault: '', disableHUDButton: false } };
+    a._stats = { compendiumSource: null, duplicateSource: null, coreVersion: '12.331', systemId: 'worldofdarkness', systemVersion: '4.2.12', createdTime: now, modifiedTime: now, lastModifiedBy: GM };
+
+    const sys = a.system;
+    for (const [k, val] of Object.entries(SLENDER.attrs)) {
+      if (!sys.attributes[k]) throw new Error('unknown attribute ' + k);
+      sys.attributes[k].value = val;
+      sys.attributes[k].total = val;
+      sys.attributes[k].bonus = 0;
+      sys.attributes[k].max = 10;
+    }
+    for (const ab of Object.values(sys.abilities)) { ab.value = 0; ab.max = 9; }
+    for (const [k, val] of Object.entries(SLENDER.skills)) {
+      if (!sys.abilities[k]) throw new Error('unknown ability ' + k);
+      sys.abilities[k].value = val;
+      sys.abilities[k].max = 9;
+    }
+    sys.settings.powers.hasdisciplines = true;
+    sys.settings.powers.defaultmaxvalue = 10;
+    sys.settings.haspath = false;
+    sys.settings.hasbloodpool = false;
+    sys.settings.hasvirtue = false;
+    sys.settings.abilities.defaultmaxvalue = 9;
+    sys.advantages.willpower.permanent = 10;
+    sys.advantages.willpower.temporary = 10;
+    sys.advantages.willpower.max = 10;
+    sys.advantages.willpower.roll = 10;
+    sys.health.damage = { bashing: 0, lethal: 0, aggravated: 0, woundlevel: '', woundpenalty: 0 };
+    for (const lvl of ['bruised', 'hurt', 'injured', 'wounded', 'mauled', 'crippled', 'incapacitated']) {
+      sys.health[lvl].value = 1; sys.health[lvl].total = 1;
+    }
+    sys.traits.health.totalhealthlevels = { value: 11, max: 11 };
+    sys.soak = { bashing: 7, lethal: 5, aggravated: 3 };
+    sys.initiative = { base: SLENDER.attrs.dexterity + SLENDER.attrs.wits, bonus: 0, total: SLENDER.attrs.dexterity + SLENDER.attrs.wits };
+    sys.concept = SLENDER.concept;
+    sys.nature = SLENDER.nature;
+    sys.demeanor = SLENDER.demeanor;
+    sys.appearance = `<p>${SLENDER.appearance}</p>`;
+    sys.background = `<p>${SLENDER.background}</p>`;
+    sys.notes = '';
+    sys.gear = SLENDER.gear;
+    sys.money = { carried: SLENDER.money[0], bank: SLENDER.money[1] };
+    sys.clan = '';
+    sys.sect = '';
+    sys.bloodline = '';
+    sys.generation = 0;
+    sys.generationmod = 0;
+    sys.sire = '';
+
+    const mkPower = (name, type, level, parentid, img, extra = {}) => {
+      const id = rnd(16);
+      const doc = {
+        name, type: 'Power', _id: id,
+        img,
+        system: {
+          iscreated: true, isactive: type === 'wod.types.disciplinepower', isvisible: true, isremovable: false,
+          version: '4.2.12', parentid, worldanvil: '', reference: '',
+          description: extra.desc ? `<p>${extra.desc}</p>` : '', details: '',
+          property: [], bonuslist: [], type,
+          level: String(level), value: type === 'wod.types.discipline' ? level : 0, max: type === 'wod.types.discipline' ? 10 : 0,
+          category: '', dice1: extra.dice1 || '', dice2: extra.dice2 || '', secondaryabilityid: '',
+          bonus: 0, difficulty: extra.dice1 ? '7' : 0, isrollable: !!extra.dice1,
+          spendwillpower: false, spendrage: false, spendgnosis: false, spendblood: false, spendglamour: false,
+          game: 'vampire', arttype: '', charmtype: '',
+        },
+        effects: [], folder: null, sort: 0,
+        ownership: { default: 0, [GM]: 3 }, flags: {},
+        _stats: { compendiumSource: null, duplicateSource: null, coreVersion: '12.331', systemId: 'worldofdarkness', systemVersion: '4.2.12', createdTime: now, modifiedTime: now, lastModifiedBy: GM },
+      };
+      batch.put(`!actors.items!${a._id}.${id}`, JSON.stringify(doc));
+      a.items.push(id);
+      return id;
+    };
+    for (const d of SLENDER.disciplines) {
+      const discId = mkPower(d.name, 'wod.types.discipline', d.level, '', 'systems/worldofdarkness/assets/img/items/mainpower_vampire.svg');
+      for (const p of d.powers) {
+        mkPower(p.name, 'wod.types.disciplinepower', p.level, discId, 'systems/worldofdarkness/assets/img/items/power_vampire.svg', p);
+      }
+    }
+    batch.put(`!actors!${a._id}`, JSON.stringify(a));
+    created.push([a._id, SLENDER.name]);
+  }
 
   await batch.write(); await db.close();
   console.log(`actors: deleted ${DELETE_ACTORS.length}, moved old(cuck) ${MOVE_OLD.length}, moved random ${moved}, created population ${created.length}`);

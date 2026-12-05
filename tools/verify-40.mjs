@@ -140,6 +140,24 @@ const world = JSON.parse(fs.readFileSync(path.join(WORLD, 'world.json'), 'utf8')
 report.version = world.version;
 ok(world.version === '4.0.0', 'world version is ' + world.version);
 
+const slender = actors.find((a) => a.name === 'Слендермен');
+report.slender = slender ? { folder: fById.get(slender.folder)?.name, type: slender.type, items: slender.items.length, variants: slender.flags?.['token-variants']?.variants?.length } : null;
+ok(slender?.folder === 'q2Qi1KoHg8CTetFg', 'Слендермен is not in Other');
+ok(slender?.system?.settings?.powers?.hasdisciplines === true, 'Слендермен has no disciplines tab');
+ok(slender?.flags?.['token-variants']?.variants?.length === 3, 'Слендермен needs 3 token variants');
+const slenderItems = actorRows.filter(([k]) => slender && k.startsWith(`!actors.items!${slender._id}.`)).map(([, v]) => JSON.parse(v));
+const discCount = slenderItems.filter((i) => i.system?.type === 'wod.types.discipline').length;
+const powerCount = slenderItems.filter((i) => i.system?.type === 'wod.types.disciplinepower').length;
+report.slenderItems = { disciplines: discCount, powers: powerCount };
+ok(discCount === 7, `Слендермен has ${discCount} disciplines`);
+ok(powerCount >= 14, `Слендермен has ${powerCount} discipline powers`);
+for (const v of slender?.flags?.['token-variants']?.variants || []) {
+  const rel = v.imgSrc.replace('worlds/goldwater-cuckold/', '');
+  ok(fs.existsSync(path.join(WORLD, rel)), `Слендермен variant missing: ${v.imgSrc}`);
+}
+ok(/assets\/slender\/tokens\/slenderman\.png$/.test(slender?.prototypeToken?.texture?.src || ''), 'Слендермен default token is not the top-down one');
+report.actorCount = actors.length;
+
 report.failures = fail;
 fs.mkdirSync('audit', { recursive: true });
 fs.writeFileSync('audit/verify-40.json', JSON.stringify(report, null, 2));
