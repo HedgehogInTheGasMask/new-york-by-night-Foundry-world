@@ -21,6 +21,12 @@
 аккаунтов таких сообщений было 63, и ошибка повторялась при каждом открытии чата. В 4.0.0 все
 осиротевшие сообщения переназначены ГМу, приватные ответы удалённым аккаунтам очищены.
 
+Вход в мир — **без пароля**: у всех шести аккаунтов пустой пароль с корректным хешем, поле пароля
+оставляйте пустым (в первой сборке 4.0.0 любой вход отвечал `Invalid password provided`).
+Загрузка ускорена: картинки мира и модуля переведены в WebP, архив мира **208 → 52 МБ**,
+архив ассетов **376,7 → 220,6 МБ**, карта Нью-Йорка **29,9 → 2,0 МБ**. Модуль ассетов теперь
+**1.1.0**, его нужно обновить вместе с миром.
+
 Состав игроков приведён к шести аккаунтам, у четырёх ключевых персонажей выставлены владельцы,
 персонажи из `Игрочки → old(cuck)` перенесены в `(cuck)old → игрочки`, Джону Клэру поставлен
 портрет `token_logo.png`, прежние персонажи `Random asspull` убраны в его папку `old`.
@@ -55,7 +61,7 @@
 https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/latest/download/world.json
 ```
 
-[Открыть релиз 3.9.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.9.0) ·
+[Открыть релиз 4.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v4.0.0) ·
 [все релизы](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases)
 
 ### Все версии
@@ -220,7 +226,7 @@ Manifest URL не меняется. Setup → **Update** у мира и у мо�
 ## Релизы
 
 Все сборки — в разделе [Releases](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases).
-Последний релиз: **v3.9.0** (мир 3.9.0, Goldwater Assets 1.0.0, FXMaster 5.0.1, Token Variant Art 5.1.6).
+Последний релиз: **v4.0.0** (мир 4.0.0, Goldwater Assets 1.1.0, FXMaster 5.0.1, Token Variant Art 5.1.6).
 Правила выпуска и команды — [docs/PUBLISH.md](docs/PUBLISH.md).
 
 ## Права
