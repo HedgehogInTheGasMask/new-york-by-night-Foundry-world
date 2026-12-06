@@ -51,7 +51,7 @@ const assetsZip = makeZip(path.join(OUT, 'goldwater-assets.zip'), MODULE_BUILD, 
 for (const f of ['fxmaster.json', 'fxmaster-5.0.1.zip']) {
   fs.copyFileSync(path.join(PREV, f), path.join(OUT, f));
 }
-fs.copyFileSync(path.resolve('docs/RELEASE-NOTES-4.0.0.md'), path.join(OUT, 'RELEASE-NOTES.md'));
+fs.copyFileSync(path.resolve('docs/RELEASE-NOTES-1.0.0.md'), path.join(OUT, 'RELEASE-NOTES.md'));
 
 const worldSha = sha(path.join(OUT, 'world.zip'));
 const mb = (f) => (fs.statSync(path.join(OUT, f)).size / 1048576).toFixed(1);

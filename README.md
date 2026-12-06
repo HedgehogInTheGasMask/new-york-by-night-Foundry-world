@@ -1,111 +1,85 @@
 # Goldwater cuckold
 
-> ## Установка последней версии — 4.0.0
+**Нью-Йорк by Night для Foundry VTT** — игровой мир по **Vampire: The Masquerade (V20)** на системе
+**World of Darkness 4.2.12**: весь город одной картой, вампирские дворы, смертные, ночные клубы,
+особняки и подземка.
+
+> ## Установка — версия 1.0.0
 >
-> **Setup → Game Worlds → Install World → Manifest URL**, вставьте:
+> **Setup → Game Worlds → Install World → Manifest URL:**
 >
 > ```
 > https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/latest/download/world.json
 > ```
 >
-> [Релиз 4.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v4.0.0) ·
-> [все предыдущие версии и их Manifest URL](#все-версии)
+> [Релиз 1.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v1.0.0) ·
+> [как установить](#установка) · [старые тестовые версии](#старые-тестовые-версии)
 
-Игровой мир для **Foundry Virtual Tabletop V12** по системе **World of Darkness**: Нью-Йорк,
-Камарилья, Анархи, Шабаш, ночные клубы, особняки и подземки.
+![Глобальная карта Нью-Йорка из мира Goldwater cuckold](docs/images/global-map-teaser.webp)
 
-В релизе **4.0.0** — **11 сцен** и **216 акторов**, включая новую папку **«Random asspull → Население»**
-с 22 готовыми смертными и **Слендермена** в папке `NPC → Other` (дисциплины-аналоги, два top-down токена
-и круглый портретный вариант). Главное: убран поток ошибок `chat-portrait | Impossible to get message user`.
-Модуль Chat Portrait пишет её на каждое сообщение, автор которого удалён из мира; после чистки
-аккаунтов таких сообщений было 63, и ошибка повторялась при каждом открытии чата. В 4.0.0 все
-осиротевшие сообщения переназначены ГМу, приватные ответы удалённым аккаунтам очищены.
+*Тизер: глобальная карта города, которая лежит в мире, уменьшена до 1000 px по ширине.
+В самой сборке она 3840 px — со стенами, дверями, светом и линиями подземки.*
 
-Вход в мир — **без пароля**: у всех шести аккаунтов пустой пароль с корректным хешем, поле пароля
-оставляйте пустым (в первой сборке 4.0.0 любой вход отвечал `Invalid password provided`).
-Загрузка ускорена: картинки мира и модуля переведены в WebP, архив мира **208 → 52 МБ**,
-архив ассетов **376,7 → 220,6 МБ**, карта Нью-Йорка **29,9 → 2,0 МБ**. Модуль ассетов теперь
-**1.1.0**, его нужно обновить вместе с миром.
+## О мире
 
-Состав игроков приведён к шести аккаунтам, у четырёх ключевых персонажей выставлены владельцы,
-персонажи из `Игрочки → old(cuck)` перенесены в `(cuck)old → игрочки`, Джону Клэру поставлен
-портрет `token_logo.png`, прежние персонажи `Random asspull` убраны в его папку `old`.
-Подробности — [docs/RELEASE-NOTES-4.0.0.md](docs/RELEASE-NOTES-4.0.0.md).
+Это не сборник случайных карт, а один собранный город. Мир сделан по книге **New York by Night**
+для «Vampire: The Masquerade» 20-й редакции: Нью-Йорк, где Камарилья удерживает Манхэттен, Анархи
+не признают князя, Шабаш давит с окраин, а между ними — смертные, полиция, клубы, деньги и старые
+долги. Всё это перенесено в Foundry как играбельный мир: сцены, персонажи, тайные переходы,
+биографии и готовые листы.
 
-3.9.0 исправила **вечную загрузку мира на хостинге**: картинки, вставленные в листы персонажей,
-хранились внутри документов как base64 и раздували коллекцию актёров до **174 МБ**. Теперь они
-вынесены в файлы, данные мира занимают **6,8 МБ**, а листы не изменились ни на символ. Из плейлиста
-**City Sounds** убраны все треки, кроме **City Sounds 1** и **City Sounds 2** (минус ~709 МБ в архиве
-ассетов).
+Мир называется **Goldwater cuckold** — так его называет своя компания; содержательно это Нью-Йорк
+из книги, собранный и приведённый в порядок для игры за столом Foundry.
 
-Токены — библиотека **New York by Night**, круглые портретные варианты подключены через
-**Token Variant Art** отдельно от квадратных портретов актёров. Снег удалён со всех сцен, облака
-и туман сохранены; FXMaster необязателен и отключается в Manage Modules.
+## Карта
 
-3.7.0 восстановила на листах персонажей дисциплины и вкладку «Заметки»: в Foundry 12 родительский
-документ хранит массив ID вложенных записей (`items`, `pages`, `sounds`, объекты сцен), и в сборках
-3.4.0–3.6.0 этот массив был удалён при обезжиривании. В 3.7.0 возвращены 2798 ссылок у 195 актёров,
-44 страницы журналов, 49 звуков плейлистов и 1624 объекта 12 сцен. История 3.3.0–3.7.0 — в
-[docs/RELEASE-NOTES-3.7.0.md](docs/RELEASE-NOTES-3.7.0.md); проверка мира —
-[docs/WORLD-AUDIT.md](docs/WORLD-AUDIT.md).
+Главная сцена — **глобальная карта Нью-Йорка** на все пять районов: улицы, мосты, парки, вода и
+линии подземки, по которым удобно вести хронику целиком, а не по одной локации. На карте расставлены
+стены, двери (включая секретные), источники света и заметки, поэтому по ней можно играть сразу.
 
-Подробности обновления — [docs/RELEASE-NOTES-3.9.0.md](docs/RELEASE-NOTES-3.9.0.md),
-история 3.8.0 — [docs/RELEASE-NOTES-3.8.0.md](docs/RELEASE-NOTES-3.8.0.md).
+Кроме неё в мире есть отдельные сцены для сцен действия: **Манхатан**, **New York 2**,
+`New York (old)`, **capella**, `Title Screen` и **«Заброшенный особняк»** на трёх этажах — подвал,
+первый и второй, с 22 работающими переходами по лестницам (регионы Foundry 12 с `teleportToken`).
+
+## Персонажи
+
+**216 акторов**, разложенных по папкам: игровые персонажи своей компании, **Камарилья**, **Анархи**,
+**Шабаш** (включая шляхту и собак Цимисхов из «Мадагастана»), **Связи**, смертные и служебные NPC.
+
+- **22 смертных** в папке «Население» — прохожие, работники, соседи: готовые листы, портрет и
+  top-down токен у каждого, чтобы город был живым, а не пустым.
+- **Слендермен** в `NPC → Other` — с аналогами дисциплин, двумя top-down токенами и круглым
+  портретным вариантом.
+- У персонажей есть биографии, дисциплины, достоинства и недостатки, фоновые черты и вложенные
+  предметы — это полные листы, а не картинки с именем.
+- Токены — библиотека **New York by Night**: top-down для сцен плюс круглые портретные варианты,
+  которые переключаются модулем **Token Variant Art**.
+
+## Сцены, журналы и звук
+
+В релизе **11 сцен**, **869 стен**, **223 двери** (91 секретная), **585 источников света**,
+18 токенов, 62 заметки и 17 тайлов. Журналы мира содержат городские локации, фракции и лица;
+плейлист **City Sounds** даёт два городских эмбиента. Погода — облака на сценах New York и туман
+на `Title Screen` / `Манхатан`.
+
+## Что внутри релиза
+
+| Файл | Что это | Размер |
+|---|---|---:|
+| `world.json` | манифест мира | — |
+| `world.zip` | архив мира: данные, компендиумы, портреты из листов | ~52 МБ |
+| `module.json` | манифест **Goldwater Assets** 1.1.0 | — |
+| `goldwater-assets.zip` | все карты, портреты, токены, журналы и музыка мира | ~221 МБ |
+| `fxmaster.json` | зеркало манифеста FXMaster 5.0.1 | — |
+| `fxmaster-5.0.1.zip` | официальный архив FXMaster 5.0.1 без изменений | 19 МБ |
+
+Графика и медиа вынесены в отдельный модуль **Goldwater Assets**, поэтому мир весит немного и
+ставится быстро. Внутри модуля: глобальная карта города, карты сцен, портреты и токены, страницы
+журналов и музыка.
 
 ## Установка
 
-Актуальная версия — **4.0.0**. Вставьте этот Manifest URL в Foundry:
-**Setup → Game Worlds → Install World → Manifest URL**:
-
-```
-https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/latest/download/world.json
-```
-
-[Открыть релиз 4.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v4.0.0) ·
-[все релизы](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases)
-
-### Все версии
-
-Каждая версия ставится тем же способом: подставьте её Manifest URL. Ссылки ведут прямо на
-`world.json` нужного тега.
-
-| Версия | Manifest URL для установки | Релиз |
-|---|---|---|
-| **4.0.0** (актуальная) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v4.0.0/world.json) | [v4.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v4.0.0) |
-| 3.9.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.9.0/world.json) | [v3.9.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.9.0) |
-| 3.8.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.8.0/world.json) | [v3.8.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.8.0) |
-| 3.7.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.7.0/world.json) | [v3.7.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.7.0) |
-| 3.6.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.6.0/world.json) | [v3.6.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.6.0) |
-| 3.5.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.5.0/world.json) | [v3.5.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.5.0) |
-| 3.4.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.4.0/world.json) | [v3.4.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.4.0) |
-| 3.3.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.3.0/world.json) | [v3.3.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.3.0) |
-| 3.2.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.2.0/world.json) | [v3.2.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.2.0) |
-| 3.1.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.1.0/world.json) | [v3.1.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.1.0) |
-| 3.0.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v3.0.0/world.json) | [v3.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v3.0.0) |
-| 2.0.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v2.0.0/world.json) | [v2.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v2.0.0) |
-| 1.1.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.1.0/world.json) | [v1.1.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v1.1.0) |
-| 1.0.1 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.0.1/world.json) | [v1.0.1](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v1.0.1) |
-| 1.0.0 | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.0.0/world.json) | [v1.0.0](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/tag/v1.0.0) |
-
-Старые версии оставлены для совместимости; обновляться с них можно обычным **Update** у мира в
-Setup, Manifest URL при этом не меняется.
-
-## Требования
-
-| Компонент | Версия | Обязателен |
-|---|---|---|
-| Foundry VTT | 12.331 | да |
-| Система World of Darkness (`worldofdarkness`) | 4.2.12 | да |
-| Модуль Goldwater Assets (`goldwater-assets`) | 1.0.0 (359 МиБ) | да |
-| Модуль FXMaster (`fxmaster`) | **5.0.1** | нет (рекомендуется: облака и туман) |
-| Token Variant Art (`token-variants`) | 5.1.6 | да (варианты токенов) |
-| Monk's Enhanced Journal (`monks-enhanced-journal`) | 12.02 | рекомендуется |
-
-Наборы **Tom Cartos Modern** больше не нужны: сцены, которые их использовали, из мира удалены.
-
-## Установка: пошагово
-
-1. Установите систему **World of Darkness** 4.2.12: Setup → Game Systems → Install System.
+1. Поставьте систему **World of Darkness** 4.2.12: Setup → Game Systems → Install System.
 2. Setup → **Game Worlds** → **Install World** → Manifest URL:
 
    ```
@@ -114,123 +88,76 @@ Setup, Manifest URL при этом не меняется.
 
 3. Foundry откроет окно **Install Package Dependencies**:
 
-   - `goldwater-assets` 1.0.0 — обязательно, ~359 МиБ;
-   - `fxmaster` 5.0.1 — рекомендуется (в старой версии ставился автоматически), 19 МБ;
-   - `token-variants` 5.1.6 — обязательно (сам подтянет `lib-wrapper`);
-   - `monks-enhanced-journal` — необязательно.
+   - `goldwater-assets` 1.1.0 — обязателен, ~221 МБ;
+   - `token-variants` 5.1.6 — обязателен (сам подтянет `lib-wrapper`);
+   - `fxmaster` 5.0.1 — рекомендуется (облака и туман), 19 МБ;
+   - `monks-enhanced-journal` 12.02 — необязательно, только иконки страниц журналов.
 
    Нажмите **Install selected dependencies automatically**. Если окно закрыть, мир останется в
-   списке, но будет недоступен (MISSING_DEPENDENCY), пока модули не установлены.
+   списке, но будет недоступен (`MISSING_DEPENDENCY`), пока модули не установлены.
+4. Запустите мир. Модули включаются автоматически: конфигурация уже записана в мире.
 
-4. Запустите мир. Модули включаются автоматически: конфигурация модулей уже записана в мире.
+**Вход в мир — без пароля.** Поле пароля оставляйте пустым: у всех аккаунтов мира пустой пароль
+с корректным хешем, так что зайти можно на любой аккаунт.
 
-## Сцены
+## Требования
 
-В мире осталось 11 сцен — те, чьи фоны можно законно распространять и которые действительно
-находятся внутри сборки:
+| Компонент | Версия | Обязателен |
+|---|---|---|
+| Foundry VTT | 12.331 | да |
+| Система World of Darkness (`worldofdarkness`) | 4.2.12 | да |
+| Модуль Goldwater Assets (`goldwater-assets`) | 1.1.0 (~221 МБ) | да |
+| Token Variant Art (`token-variants`) | 5.1.6 | да (варианты токенов) |
+| FXMaster (`fxmaster`) | 5.0.1 | нет (облака и туман) |
+| Monk's Enhanced Journal (`monks-enhanced-journal`) | 12.02 | рекомендуется |
 
-| Показатель | Значение |
-|---|---:|
-| Сцен | 11 |
-| Стены | 869 |
-| Двери (в т.ч. секретные) | 223 (91) |
-| Источники света | 585 |
-| Токены на сценах | 18 |
-| Заметки | 62 |
-| Тайлы | 17 |
+Наборы **Tom Cartos Modern** не нужны: сцены на них из публичной сборки удалены.
 
-Сохранены: `New York` (карта и видео-версия), `New York 2`, `New York (old)`, `Манхатан`,
-`Манхатан (Copy)`, `Title Screen`, `capella` и три этажа «Заброшенного особняка». Сцена `Vegas`
-удалена в 4.0.0.
-Полная таблица — [docs/SCENES.md](docs/SCENES.md), история удаления — в отчёте релиза.
+## Старые тестовые версии
 
-Удалены 53 сцены на картах Tom Cartos (платный контент, лицензия запрещает распространение, а без
-купленного набора фон отсутствует) и пустая сцена `void` без фона. Вместе со сценами удалены их
-стены, двери, свет, тайлы и заметки — данных, которые ссылались бы на отсутствующие файлы, не осталось.
+Всё, что было до 1.0.0, — промежуточные сборки, переименованные по SemVer: от первого тестового
+архива до последнего кандидата. Они оставлены для истории и совместимости, но **могут работать
+нестабильно и недоделаны**: в них встречаются пустые листы, битые ссылки, тяжёлые картинки и
+ошибки, которые в 1.0.0 уже исправлены.
 
-## Токены и Token Variant Art
+Каждая версия ставится тем же способом — подставьте её Manifest URL в **Install World**.
+В релизах у каждой версии есть список изменений и такая же ссылка на манифест.
 
-216 Actor Documents. В 4.0.0 добавлены 22 смертных из папки **«Население»** — у каждого top-down
-токен (основной), чёрно-белый квадратный портрет и круглая портретная версия для Token Variant Art.
-В 3.3.0 добавлены токены шляхты, Моргена, пяти персонажей из `(cuck)old`, четыре сменных top-down
-варианта Кёрна и круглые портреты Brute Squad.
-Основной токен — нейтральный вариант без оружия (`_noitems` / `_noweapon`), если он есть в библиотеке.
+| Версия | Что это было | Manifest URL |
+|---|---|---|
+| **1.0.0** (актуальная) | готовая сборка (переименована из 4.0.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.0.0/world.json) |
+| 0.9.9 | картинки листов вынесены из документов (было 3.9.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.9/world.json) |
+| 0.9.8 | переназначены осиротевшие сообщения чата (3.8.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.8/world.json) |
+| 0.9.7 | возвращены дисциплины и заметки (3.7.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.7/world.json) |
+| 0.9.6 | полные данные NPC (3.6.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.6/world.json) |
+| 0.9.5 | инструмент аудита мира (3.5.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.5/world.json) |
+| 0.9.4 | синхронизация с живым миром (3.4.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.4/world.json) |
+| 0.9.3 | шляхта Мадагастана, новые NPC (3.3.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.3/world.json) |
+| 0.9.2 | круглые варианты токенов (3.2.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.2/world.json) |
+| 0.9.1 | второй облик токенов (3.1.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.1/world.json) |
+| 0.9.0 | 66 → 12 сцен, самодостаточная сборка (3.0.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.0/world.json) |
+| 0.8.0 | все 66 сцен и зависимости (2.0.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.8.0/world.json) |
+| 0.7.0 | графика вынесена в модуль (1.1.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.7.0/world.json) |
+| 0.6.1 | правка первой сборки (1.0.1) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.6.1/world.json) |
+| 0.6.0 | первый тестовый архив (1.0.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.6.0/world.json) |
 
-Портрет актёра (`img`, квадратная картинка в списке актёров) и портретный вариант токена
-(круглая картинка `…_token.png`) — разные файлы с разным назначением. С 3.2.0 квадратный портрет
-никогда не попадает в список вариантов: туда идёт только круглый портретный токен, если он есть.
-Подробности — в [docs/RELEASE-NOTES-3.2.0.md](docs/RELEASE-NOTES-3.2.0.md).
-
-Варианты записаны штатным для Token Variant Art 5.1.6 способом — флагом актора
-`flags.token-variants.variants` со списком `{imgSrc, names}`; кнопка вариантов на Token HUD
-показывает их и переключает изображение. Полная таблица сопоставления —
-[docs/TOKENS.md](docs/TOKENS.md).
-
-Игровые данные не менялись: имена, биографии, характеристики, предметы, эффекты, папки, права
-доступа и настройки токенов, не связанные с картинкой, остались прежними. Ни один Actor Document
-не удалён и не создан заново.
-
-## FXMaster и снег
-
-Снег удалён со всех сцен: эффект `core_snowstorm` убран из `New York` и `New York 2`, погодный
-пресет `blizzard` снят с `Манхатан (Copy)`. Облака `core_clouds` на обеих сценах New York и туман
-на `Title Screen` / `Манхатан` сохранены.
-
-Мир рекомендует ровно FXMaster **5.0.1** (`minimum` и `maximum`): это версия, проверенная на Foundry
-12.331, более новые ветки считают те же эффекты другим кодом. С 3.2.0 модуль необязателен: он
-объявлен в `recommends`, поэтому его можно выключить в **Settings → Manage Modules**, а данные
-эффектов на сценах при этом сохраняются. Группа инструментов на левой панели называется
-**«Effect Controls»** (иконка волшебной палочки) — именно там лежат Particle Effects и Filter
-Effects. Манифест модуля — неизменённый официальный архив:
-
-```
-https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/latest/download/fxmaster.json
-```
-
-## Что внутри релиза
-
-| Файл | Что это |
-|---|---|
-| `world.json` | манифест мира |
-| `world.zip` | архив мира, ~186 МиБ (включая библиотеку токенов, портреты и картинки из листов) |
-| `module.json` | манифест Goldwater Assets |
-| `goldwater-assets.zip` | ассеты мира, 359 МиБ (City Sounds 1 и 2 из звуков города) |
-| `fxmaster.json` | манифест-зеркало FXMaster 5.0.1 |
-| `fxmaster-5.0.1.zip` | официальный архив FXMaster 5.0.1 без изменений |
-
-## Tom Cartos
-
-Платные наборы **Tom Cartos Modern** в релиз не входят и больше не объявляются зависимостями мира.
-Если вы купили их сами, карты можно использовать в своей игре — как собрать из них отдельные
-приватные модули, описано в [docs/TOM-CARTOS.md](docs/TOM-CARTOS.md). Сцены на этих картах из
-публичной сборки удалены, потому что без покупки они открывались бы пустыми.
+Актуальную версию всегда отдаёт `releases/latest/download/world.json`, поэтому для неё Manifest URL
+не меняется и обновление делается обычной кнопкой **Update** у мира в Setup.
 
 ## Известные ограничения
 
 - Две иконки Monk's Enhanced Journal (`assets/text.png`, `assets/video.png`) отсутствуют в самом
-  модуле версии 12.02 — это его внутренние файлы, к миру они не относятся.
+  модуле 12.02 — это его внутренние файлы, к миру они не относятся.
 - Девять изображений в журналах — внешние ссылки (imgur, tenor, reddit, userapi, ko-fi); без
   интернета они не загрузятся.
-- Foundry 12 не устанавливает зависимости полностью молча: она показывает окно и ставит их по
-  нажатию.
+- Foundry 12 не ставит зависимости полностью молча: она показывает окно и ставит их по нажатию.
 - Token Variant Art в консоли пишет `Unable to find path: data:tokens new york`: путь поиска
   вариантов хранится в настройках мира и указывает на папку автора сборки. Кнопка вариантов на
-  Token HUD работает — варианты записаны флагом актора, а не через этот путь;
-  предупреждение можно убрать в **Settings → Token Variant Art**.
+  Token HUD работает — варианты записаны флагом актора. Предупреждение убирается в
+  **Settings → Token Variant Art**.
 
-## Обновление
+## Авторы и права
 
-Manifest URL не меняется. Setup → **Update** у мира и у модулей. Порядок не важен. При обновлении
-с 2.0.0 мир сам уберёт удалённые сцены — ничего вручную чистить не нужно.
-
-## Релизы
-
-Все сборки — в разделе [Releases](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases).
-Последний релиз: **v4.0.0** (мир 4.0.0, Goldwater Assets 1.1.0, FXMaster 5.0.1, Token Variant Art 5.1.6).
-Правила выпуска и команды — [docs/PUBLISH.md](docs/PUBLISH.md).
-
-## Права
-
-Права на исходные изображения, музыку и карты принадлежат их авторам. В релиз входит только то, что
-относилось к этому миру; материалы сторонних коммерческих модулей (Tom Cartos Modern) в него не
-включены и не могут быть включены по условиям автора.
+Сборка мира и модуля — [HedgehogInTheGasMask](https://github.com/HedgehogInTheGasMask).
+Права на исходные материалы (книга **New York by Night**, арт, карты, музыка) принадлежат их
+авторам; сборка распространяется для домашней игры и не содержит платных карт Tom Cartos.
