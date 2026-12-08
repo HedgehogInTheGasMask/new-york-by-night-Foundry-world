@@ -17,8 +17,8 @@
 
 ![Глобальная карта Нью-Йорка из мира Goldwater cuckold](docs/images/global-map-teaser.webp)
 
-*Тизер: глобальная карта города, которая лежит в мире, уменьшена до 1000 px по ширине.
-В самой сборке она 3840 px — со стенами, дверями, светом и линиями подземки.*
+*Тизер: фиолетовая глобальная карта города, которая лежит в мире, уменьшена до 1000 px по ширине.
+В самой сборке она **4934 × 5278 px** — со стенами, дверями, светом и линиями подземки.*
 
 ## О мире
 
@@ -33,9 +33,11 @@
 
 ## Карта
 
-Главная сцена — **глобальная карта Нью-Йорка** на все пять районов: улицы, мосты, парки, вода и
-линии подземки, по которым удобно вести хронику целиком, а не по одной локации. На карте расставлены
-стены, двери (включая секретные), источники света и заметки, поэтому по ней можно играть сразу.
+Главная сцена — **фиолетовая глобальная карта Нью-Йорка** на все пять районов: улицы, мосты, парки,
+вода и линии подземки, по которым удобно вести хронику целиком, а не по одной локации. На карте
+расставлены стены, двери (включая секретные), источники света и заметки, поэтому по ней можно играть
+сразу. Карта хранится в WebP в полном разрешении **4934 × 5278 px** и весит около 1,95 МБ — на
+удалённом хосте мир загружается так же быстро, как раньше.
 
 Кроме неё в мире есть отдельные сцены для сцен действия: **Манхатан**, **New York 2**,
 `New York (old)`, **capella**, `Title Screen` и **«Заброшенный особняк»** на трёх этажах — подвал,
@@ -47,9 +49,12 @@
 **Шабаш** (включая шляхту и собак Цимисхов из «Мадагастана»), **Связи**, смертные и служебные NPC.
 
 - **22 смертных** в папке «Население» — прохожие, работники, соседи: готовые листы, портрет и
-  top-down токен у каждого, чтобы город был живым, а не пустым.
-- **Слендермен** в `NPC → Other` — с аналогами дисциплин, двумя top-down токенами и круглым
-  портретным вариантом.
+  top-down токен у каждого, чтобы город был живым, а не пустым. Портреты и круглые портретные
+  токены нарисованы в монохромном стиле книги **New York by Night**, а не чёрно-белые фотографии.
+- **Слендермен** в `NPC → Other` — семь дисциплин из компендиума **«Дисциплины»** с реальными
+  силами, двумя top-down токенами и круглым портретным вариантом.
+- **Bogatyr** в `NPC → Other` — богатырь-страж из лора Цимисхов: портрет, top-down и круглый токены,
+  полный лист с характеристиками, дисциплинами, костяным оружием и описанием.
 - У персонажей есть биографии, дисциплины, достоинства и недостатки, фоновые черты и вложенные
   предметы — это полные листы, а не картинки с именем.
 - Токены — библиотека **New York by Night**: top-down для сцен плюс круглые портретные варианты,
@@ -125,21 +130,22 @@
 
 | Версия | Что это было | Manifest URL |
 |---|---|---|
-| **1.0.0** (актуальная) | готовая сборка (переименована из 4.0.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.0.0/world.json) |
-| 0.9.9 | картинки листов вынесены из документов (было 3.9.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.9/world.json) |
-| 0.9.8 | переназначены осиротевшие сообщения чата (3.8.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.8/world.json) |
-| 0.9.7 | возвращены дисциплины и заметки (3.7.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.7/world.json) |
-| 0.9.6 | полные данные NPC (3.6.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.6/world.json) |
-| 0.9.5 | инструмент аудита мира (3.5.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.5/world.json) |
-| 0.9.4 | синхронизация с живым миром (3.4.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.4/world.json) |
-| 0.9.3 | шляхта Мадагастана, новые NPC (3.3.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.3/world.json) |
-| 0.9.2 | круглые варианты токенов (3.2.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.2/world.json) |
-| 0.9.1 | второй облик токенов (3.1.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.1/world.json) |
-| 0.9.0 | 66 → 12 сцен, самодостаточная сборка (3.0.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.0/world.json) |
-| 0.8.0 | все 66 сцен и зависимости (2.0.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.8.0/world.json) |
-| 0.7.0 | графика вынесена в модуль (1.1.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.7.0/world.json) |
-| 0.6.1 | правка первой сборки (1.0.1) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.6.1/world.json) |
-| 0.6.0 | первый тестовый архив (1.0.0) | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.6.0/world.json) |
+| **1.0.0** (актуальная) | живописные портреты «Населения», фиолетовая карта 4934 × 5278, реальные дисциплины, Bogatyr | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v1.0.0/world.json) |
+| 0.9.8 | предыдущая полная сборка: 22 смертных, Слендермен, вход без пароля, WebP | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.9.8/world.json) |
+| 0.0.14 | картинки листов вынесены из документов | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.14/world.json) |
+| 0.0.13 | переназначены осиротевшие сообщения чата | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.13/world.json) |
+| 0.0.12 | возвращены дисциплины и заметки | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.12/world.json) |
+| 0.0.11 | полные данные NPC | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.11/world.json) |
+| 0.0.10 | инструмент аудита мира | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.10/world.json) |
+| 0.0.9 | синхронизация с живым миром | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.9/world.json) |
+| 0.0.8 | шляхта Мадагастана, новые NPC | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.8/world.json) |
+| 0.0.7 | круглые варианты токенов | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.7/world.json) |
+| 0.0.6 | второй облик токенов | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.6/world.json) |
+| 0.0.5 | 66 → 12 сцен, самодостаточная сборка | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.5/world.json) |
+| 0.0.4 | все 66 сцен и зависимости | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.4/world.json) |
+| 0.0.3 | графика вынесена в модуль | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.3/world.json) |
+| 0.0.2 | правка первой сборки | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.2/world.json) |
+| 0.0.1 | первый тестовый архив | [`world.json`](https://github.com/HedgehogInTheGasMask/new-york-by-night-Foundry-world/releases/download/v0.0.1/world.json) |
 
 Актуальную версию всегда отдаёт `releases/latest/download/world.json`, поэтому для неё Manifest URL
 не меняется и обновление делается обычной кнопкой **Update** у мира в Setup.

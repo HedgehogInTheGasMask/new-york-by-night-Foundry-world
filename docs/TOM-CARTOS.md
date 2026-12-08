@@ -113,7 +113,7 @@ TOM_CARTOS_BASE_URL="https://ваш-сервер.example/tom-cartos" bun tools/p
 
 ## 4. Как мир объявляет эти модули
 
-В `world.json` (2.0.0):
+В `world.json` (1.0.0):
 
 - `relationships.requires` — только `goldwater-assets` и `fxmaster`. Платные наборы туда не
   попадают: иначе мир не запустился бы ни у кого, у кого их нет, а Foundry не смогла бы их
