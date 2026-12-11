@@ -10,6 +10,8 @@
     "report": "bun report.mjs"
   },
   "dependencies": {
-    "classic-level": "^3.0.0"
+    "classic-level": "^3.0.0",
+    "puppeteer-core": "^23.11.1",
+    "sharp": "^0.33.5"
   }
 }
