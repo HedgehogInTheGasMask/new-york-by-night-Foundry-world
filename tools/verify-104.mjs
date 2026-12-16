@@ -38,7 +38,7 @@ for (const s of scenes) {
 }
 const actors = top('actors');
 console.log('actors', actors.length);
-if (actors.length !== 457) fail('actors ' + actors.length);
+if (actors.length !== 458) fail('actors ' + actors.length);
 const rion = actors.find(a => a.name === 'Рион Штайнер');
 console.log('Рион Штайнер:', rion ? `${rion._id} ${rion.type} folder ${rion.folder} items ${rion.items.length}` : 'MISSING');
 if (!rion) fail('Rion missing');
