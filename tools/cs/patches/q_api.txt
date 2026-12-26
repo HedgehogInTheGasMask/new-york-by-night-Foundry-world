@@ -1,0 +1,75 @@
+// --------------------------------------------------------------- API ----
+async function initSystem() {
+  let st;
+  try { st = await ensureState(); } catch (e) { await handleEngineError(e); return { ok: false, error: e?.message || String(e) }; }
+  const chk = checkInstallation();
+  if (!chk.ok) {
+    notify(`NYC SIM INIT: проверка не пройдена. Журналы: отсутствуют ${chk.missingJournals.length}; макросы: отсутствуют ${chk.missingMacros.length}; события: ${chk.counts.events}; слухи: ${chk.counts.rumors}.`, "error");
+    console.warn("NYCSIM INIT", chk);
+    return chk;
+  }
+  notify(`NYC SIM INIT v${SIM_VERSION}: OK. Схема v1 (rev ${chk.stateRev ?? "—"}), событий ${chk.counts.events}, уникальных ${chk.counts.unique}, персональных ${chk.counts.personal}, слухов ${chk.counts.rumors}, районов ${chk.counts.districts}, фракций ${chk.counts.factions}, часов ${chk.counts.clocks}.`);
+  if (!st.campaign.started) { await openSetup(st, { firstRun: true }); }
+  else { await openSetup(st, {}); } // status window: current date/time/district/night + Dashboard + reconfiguration with confirmation
+  return chk;
+}
+async function requireLineOrSetup(st, extra) { if (!requireGM()) return null; if (!requireStarted(st)) { if (!(await openSetup(st, { firstRun: true }))) return null; return getState(); } return st; }
+
+const NYCSIM = {
+  version: SIM_VERSION,
+  init: async () => { if (!requireGM()) return { ok: false, error: "GM only" }; return await initSystem(); },
+  openDashboard: async () => { if (!requireGM()) return null; return await openDashboard(); },
+  rollEvent: async () => { if (!requireGM()) return; const st = await requireLineOrSetup(getState()); if (st) await flowQuickEvent(st, { source: "macro" }); },
+  advanceTime: async () => { if (!requireGM()) return; const st = await requireLineOrSetup(getState()); if (st) await flowAdvanceTime(st); },
+  resolveEvent: async (uidArg = null) => {
+    if (!requireGM()) return;
+    const st = await ensureState(); await requireLineOrSetup(st);
+    const rec = uidArg ? findRecord(getState(), uidArg) : (getState().activeEvents.find(a => a.status === "approved" || a.status === "active") || getState().activeEvents.find(a => a.status === "proposed") || getState().activeEvents[0]);
+    if (!rec) { notify("Нет событий для разрешения. Сначала сгенерируйте событие.", "warn"); return; }
+    if (rec.status === "proposed") await setRecordStatus(getState(), rec, "approved");
+    await openResolve(getState(), rec); refreshDash();
+  },
+  updateDistrict: async (districtId = null) => {
+    if (!requireGM()) return;
+    const st = await ensureState(); const cat = loadCatalog();
+    if (!districtId) {
+      const opts = cat.districts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join("");
+      districtId = await dlg({ title: "NYC SIM — UPDATE DISTRICT", content: `<div class="nycsim"><p>Выберите район для изменения показателей:</p><select name="d">${opts}</select></div>`, width: 480, buttons: confirmButtons("Далее", (r) => r.querySelector('[name="d"]').value) });
+      if (!districtId) return;
+    }
+    await openDistrictEdit(st, districtId); refreshDash();
+  },
+  updateFaction: async (factionId = null) => {
+    if (!requireGM()) return;
+    const st = await ensureState(); const cat = loadCatalog();
+    if (!factionId) {
+      const opts = cat.factions.map(f => `<option value="${f.id}">${esc(f.name)}</option>`).join("");
+      factionId = await dlg({ title: "NYC SIM — UPDATE FACTION", content: `<div class="nycsim"><p>Выберите фракцию для изменения показателей:</p><select name="f">${opts}</select></div>`, width: 480, buttons: confirmButtons("Далее", (r) => r.querySelector('[name="f"]').value) });
+      if (!factionId) return;
+    }
+    await openFactionEdit(st, factionId); refreshDash();
+  },
+  rumorNetwork: async () => { if (!requireGM()) return; const st = await requireLineOrSetup(getState()); if (st) await flowRumorNetwork(st); },
+  backup: async () => { if (!requireGM()) return; const st = await ensureState(); await flowBackup(st); },
+  restore: async () => { if (!requireGM()) return; const st = await ensureState(); await flowRestore(st); },
+  nightlyReport: async (night = null) => { if (!requireGM()) return null; const st = await ensureState(); return await flowNightlyReport(st, night); },
+  forecast: async () => { if (!requireGM()) return null; return await flowForecast(await ensureState()); },
+  resetUnique: async (evId) => { if (!requireGM()) return false; return await flowResetUnique(await ensureState(), evId); },
+  storageHealth: async () => { if (!requireGM()) return null; await flowStorageHealth(); },
+  reportError: async (e) => { if (game.user?.isGM) await handleEngineError(e); },
+  _api: {
+    getState, ensureState, reloadState, saveState, saveStateAndMirror, loadCatalog, defaultConfig, buildInitialState, checkInstallation,
+    validateStoredState, storageHealth, stateRevOf, logChange,
+    eligibleEvents, proposeEvents, resolveEventRecord, applyConsequences, eventWeight, eventEligibility, buildContext, explainEvent,
+    advanceClock, minutesToNextNight, planOffscreenCount, pickRumorForContext, spreadRumor, setRumorState, rumorStatus, rumorEntry,
+    uniqueStatus, uniqueReport, forecastNextNight, nextNightStart, buildNightlyReport, flowNightlyReport, findNightlyPage, flowForecast, flowResetUnique, flowNeutralProposal,
+    handleEngineError, storageErrorDialog, flowStorageHealth,
+    backupState, restoreBackup, getBackups, validateImport, exportStateJson, publishPlayerHook, publishRumor,
+    openSetup, openInitStatus, openResolve, openProposal, openDashboard, openEditProposal, flowQuickEvent, flowCategory, flowCharacter,
+    flowDistrictMode, flowAdvanceTime, flowRumorNetwork, flowRumorSpread, flowBackup, flowRestore, flowImport, flowReset,
+    flowReroll, saveSettings, setRecordStatus, makeProposalData, summarizeCons, buildChangesFromRows, lineActive, syncClocksWithLines,
+    updateHistoryMirror, updateStateJournalMirror, refreshDash, setDashTab, getDashboard: () => _dash, NEUTRAL_EVENT, NEUTRAL_EVENTS, pickNeutral, OUTCOMES,
+    NIGHTLY_JOURNAL_NAME, NIGHTLY_JOURNAL_NAME_ALIAS: NIGHTLY_JOURNAL_NAME,
+  },
+};
+globalThis.NYCSIM = NYCSIM;

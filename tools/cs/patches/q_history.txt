@@ -1,0 +1,24 @@
+function tabHistory(st) {
+  const cat = loadCatalog(); const f = _histFilter;
+  const distSel = [`<option value="all">все районы</option>`].concat(cat.districts.map(d => `<option value="${d.id}" ${f.district === d.id ? "selected" : ""}>${esc(d.name)}</option>`)).join("");
+  const catSel = ["all", ...CAT_ORDER, "personal"].map(k => `<option value="${k}" ${f.category === k ? "selected" : ""}>${k === "all" ? "все категории" : esc(CAT_NAMES[k] || k)}</option>`).join("");
+  const statusSel = ["all", "resolved", "deferred", "rejected", "uniqueReset"].map(k => `<option value="${k}" ${f.status === k ? "selected" : ""}>${k === "all" ? "все статусы" : esc(EVENT_STATUS_NAMES[k] || k)}</option>`).join("");
+  const outSel = ["all", ...OUTCOMES.map(o => o.id)].map(k => `<option value="${k}" ${f.outcome === k ? "selected" : ""}>${k === "all" ? "любой исход" : esc(OUTCOMES.find(o => o.id === k)?.name || k)}</option>`).join("");
+  const charSel = ["all", ...Object.keys(cat.meta?.characters || {})].map(k => `<option value="${k}" ${f.character === k ? "selected" : ""}>${k === "all" ? "все персонажи" : esc(cat.meta?.characters?.[k]?.name || k)}</option>`).join("");
+  const rows = st.eventHistory.filter(h => {
+    if (f.district !== "all" && h.district !== f.district) return false;
+    if (f.category !== "all" && h.category !== f.category) return false;
+    if (f.status !== "all" && h.status !== f.status) return false;
+    if (f.outcome !== "all" && h.outcome !== f.outcome) return false;
+    if (f.character !== "all" && h.character !== f.character) return false;
+    if (f.dateFrom && String(h.date || "") < f.dateFrom) return false;
+    if (f.dateTo && String(h.date || "") > f.dateTo) return false;
+    if (f.q && !(`${h.eventId} ${h.title} ${h.summary || ""} ${h.participants || ""}`.toLowerCase().includes(f.q.toLowerCase()))) return false;
+    return true;
+  }).slice(0, 150).map(h => `<tr><td>${esc(h.date)} ${esc(h.time)}<br><span class="nycsim-muted">ночь №${esc(h.night)}</span></td><td><strong>${esc(h.eventId)} — ${esc(h.title)}</strong><br><span class="nycsim-muted">${esc(CAT_NAMES[h.category] || h.category)}${h.repeat === "unique" ? " · UNIQUE" : ""}${h.character ? ` · ${esc(cat.meta?.characters?.[h.character]?.name || h.character)}` : ""}</span></td><td>${esc(cat.districtById[h.district]?.name || h.district || "—")}</td><td>${esc(h.outcomeName || EVENT_STATUS_NAMES[h.status] || h.status || "—")}</td><td>${esc(h.summary || "")}${h.applied?.length ? `<br><span class="nycsim-muted">${esc(h.applied.join("; "))}</span>` : ""}</td><td>${h.eventId && cat.refs[h.eventId] ? `<button data-act="openPage" data-key="${esc(h.eventId)}">Запись</button>` : ""}</td></tr>`).join("");
+  return `<h2>История событий</h2>
+  <p>Фильтры: район <select data-act="histFilter" data-key="district">${distSel}</select> категория <select data-act="histFilter" data-key="category">${catSel}</select> статус <select data-act="histFilter" data-key="status">${statusSel}</select> исход <select data-act="histFilter" data-key="outcome">${outSel}</select> персонаж <select data-act="histFilter" data-key="character">${charSel}</select> даты <input type="date" data-act="histFilter" data-key="dateFrom" value="${esc(f.dateFrom)}"> — <input type="date" data-act="histFilter" data-key="dateTo" value="${esc(f.dateTo)}"> <input type="text" data-act="histFilter" data-key="q" value="${esc(f.q)}" placeholder="поиск по ID, названию, итогу"> <button data-act="histClear">Сбросить фильтры</button></p>
+  <p class="nycsim-muted">Всего записей: ${st.eventHistory.length}. Показано: до 150. Для каждого события хранятся ID, дата, время, ночь, район, статус, участники, итог, последствия и связанные события. Записи «Сброс UNIQUE» фиксируют ручной сброс уникальных событий.</p>
+  <table class="nycsim-tbl"><tbody><tr><th>Дата и время</th><th>Событие</th><th>Район</th><th>Исход / статус</th><th>Итог и последствия</th><th></th></tr>${rows || '<tr><td colspan="6"><em>Записей по фильтру нет.</em></td></tr>'}</tbody></table>`;
+}
+

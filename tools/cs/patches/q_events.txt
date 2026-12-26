@@ -1,0 +1,40 @@
+function tabEvents(st) {
+  const cat = loadCatalog();
+  const res = requireStarted(st) ? eligibleEvents(st, { mode: "quick" }) : { items: [], district: st.campaign.currentDistrict, period: periodOf(st.campaign.time || "22:00") };
+  const fl = _evFilter;
+  const list = st.activeEvents.filter(a => {
+    const ev = cat.eventById[a.eventId];
+    const rep = ev?.repeat || a.repeat || "repeatable";
+    if (fl.repeat !== "all" && rep !== fl.repeat) return false;
+    if (fl.status !== "all" && a.status !== fl.status) return false;
+    return true;
+  });
+  const rows = list.map(rec => proposalCard(rec, cat.eventById[rec.eventId], true)).join("");
+  const uniq = uniqueReport(st);
+  const repSel = ["all", "repeatable", "rare", "significant", "unique"].map(k => `<option value="${k}" ${fl.repeat === k ? "selected" : ""}>${k === "all" ? "все типы" : esc(REPEAT_LABELS[k])}</option>`).join("");
+  const stSel = ["all", "proposed", "approved", "active"].map(k => `<option value="${k}" ${fl.status === k ? "selected" : ""}>${k === "all" ? "все статусы" : esc(EVENT_STATUS_NAMES[k])}</option>`).join("");
+  return `<h2>Случайные события</h2>
+  <div><button data-act="gen">Сгенерировать событие</button><button data-act="genMulti">Сгенерировать несколько вариантов</button><button data-act="genCategory">Событие по категории</button><button data-act="genCharacter">Событие для игрового персонажа</button><button data-act="genDistrict">Событие по району</button><button data-act="neutral">Нейтральное происшествие</button><button data-act="advance">Продвинуть городское время</button><button data-act="forecast">Прогноз следующей ночи</button><button data-act="nightly">Отчёт за ночь</button><button data-act="rumorGen">Слух для текущего района</button></div>
+  <p class="nycsim-muted">Текущий район: ${esc(cat.districtById[st.campaign.currentDistrict]?.name || "—")} · Время: ${esc(st.campaign.time || "—")} (${esc(PERIOD_NAMES[res.period])}) · Подходящих событий в каталоге: ${res.items.length} · Активных линий: ${Object.entries(st.configuration.personalLines || {}).filter(([, v]) => v).map(([k]) => k).join(", ") || "нет"}</p>
+  <p>Фильтрация предложений: <select data-act="evFilter" data-key="repeat">${repSel}</select> <select data-act="evFilter" data-key="status">${stSel}</select> <span class="nycsim-muted">UNIQUE использовано: ${uniq.used} из ${uniq.total} (вкладка «UNIQUE»)</span></p>
+  <h3>Ожидают решения ГМ (${list.length} из ${st.activeEvents.length})</h3>
+  ${rows || '<p><em>Предложений пока нет или они скрыты фильтром. Нажмите «Сгенерировать событие», «Нейтральное происшествие» или «Продвинуть городское время».</em></p>'}
+  <p class="nycsim-muted">Жизненный цикл: предложено → принято → происходит → разрешено; отложено и отклонено уходят в историю. Простое предложение не меняет состояние мира. Уникальное событие расходуется только после применения исхода.</p>`;
+}
+
+function tabUnique(st) {
+  const rep = uniqueReport(st);
+  const inWork = rep.list.filter(x => ["proposed", "approved", "active"].includes(x.status)).length;
+  const fl = _uniqueFilter;
+  const list = rep.list.filter(x => fl === "all" || (fl === "used" && x.status === "done") || (fl === "unused" && x.status !== "done"));
+  const rows = list.map(x => `<tr><td><strong>${esc(x.id)}</strong></td><td>${esc(x.title)}<br><span class="nycsim-muted">${esc(CAT_NAMES[x.cat] || x.cat)}</span></td><td>${x.reqLine ? `Линия «${esc(loadCatalog().meta?.characters?.[x.reqLine]?.name || x.reqLine)}»${x.blockedLine ? `<br><span class="nycsim-muted">${esc(x.blockedLine)}</span>` : ""}` : "—"}</td><td><span class="nycsim-pill"${x.status === "done" ? ' style="border-color:#d9b56b;color:#d9b56b"' : ""}>${esc(x.statusLabel)}</span>${x.at ? `<br><span class="nycsim-muted">${esc(String(x.at).replace("T", " ").slice(0, 16))}${x.night != null ? `, ночь №${esc(x.night)}` : ""}</span>` : ""}</td><td>${(x.status === "done" || ["proposed", "approved", "active"].includes(x.status)) ? `<button data-act="uniqueReset" data-id="${esc(x.id)}">Сбросить UNIQUE</button>` : ""}<button data-act="openPage" data-key="${esc(x.id)}">Запись</button></td></tr>`).join("");
+  const log = (st.changeLog || []).filter(l => l.type === "unique").slice(0, 12).map(l => `<li>${esc(String(l.at).replace("T", " ").slice(0, 16))} (ночь №${esc(l.night)}): ${esc(l.text)}</li>`).join("");
+  return `<h2>UNIQUE — уникальные события</h2>
+  <p><strong>Счётчик использованных UNIQUE:</strong> ${rep.used} из ${rep.total} · <strong>Не использовано:</strong> ${rep.unused} · <strong>Предложено / одобрено / активно:</strong> ${inWork}</p>
+  <p class="nycsim-muted">UNIQUE-событие может произойти только один раз за всю хронику. Предложение и одобрение НЕ расходуют его: статус «Завершено» ставится только после применения исхода. Повторный запуск — только ручным сбросом ГМ с подтверждением; каждая операция записывается в историю.</p>
+  <p>Фильтр UNIQUE: <select data-act="uniqueFilter"><option value="all" ${fl === "all" ? "selected" : ""}>все уникальные</option><option value="unused" ${fl === "unused" ? "selected" : ""}>не использованные</option><option value="used" ${fl === "used" ? "selected" : ""}>использованные</option></select> <span class="nycsim-muted">Показано: ${list.length} из ${rep.total}</span></p>
+  <table class="nycsim-tbl"><tbody><tr><th>ID</th><th>Событие</th><th>Условие линии</th><th>Статус</th><th>Действия</th></tr>${rows || '<tr><td colspan="5"><em>Нет событий по фильтру.</em></td></tr>'}</tbody></table>
+  <h3>Журнал операций UNIQUE</h3>${log ? `<ul>${log}</ul>` : "<p><em>Операций пока не было.</em></p>"}
+  <p class="nycsim-muted">Сброс UNIQUE дополнительно фиксируется в общей истории событий со статусом «Сброс UNIQUE».</p>`;
+}
+

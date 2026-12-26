@@ -1,0 +1,13 @@
+const TABS = [
+  ["overview", "Обзор города"], ["events", "Случайные события"], ["unique", "UNIQUE"], ["districts", "Районы"], ["factions", "Фракции"], ["clocks", "Сюжетные часы"],
+  ["npc", "NPC"], ["rumors", "Слухи"], ["history", "История"], ["settings", "Настройки"],
+];
+let _dash = null;
+let _dashTab = "overview";
+const _rumorFilter = { status: "all", cat: "all", district: "all" };
+const _histFilter = { district: "all", category: "all", status: "all", outcome: "all", character: "all", q: "", dateFrom: "", dateTo: "" };
+const _evFilter = { repeat: "all", status: "all" };
+let _uniqueFilter = "all";
+const _npcFilter = { q: "", status: "all", faction: "all" };
+function setDashTab(t) { _dashTab = t; }
+function refreshDash() { try { if (_dash && _dash.rendered) _dash.render(); } catch (e) { console.warn("NYCSIM refresh", e); } }

@@ -1,0 +1,33 @@
+function proposalCard(rec, ev, compact = false) {
+  const cat = loadCatalog();
+  const dName = cat.districtById[rec.district]?.name || rec.district || "—";
+  const e = ev || {};
+  const isUnique = (e.repeat || rec.repeat) === "unique";
+  if (compact) return `<table class="nycsim-tbl"><tbody><tr><td><strong>${esc(rec.eventId)} — ${esc(rec.title)}</strong>${isUnique ? ' <span class="nycsim-pill" style="border-color:#d9b56b;color:#d9b56b">UNIQUE</span>' : ""}<br><span class="nycsim-muted">${esc(CAT_NAMES[rec.category] || rec.category)} · ${esc(dName)} · ${esc(rec.date)} ${esc(rec.time)} · статус: ${esc(EVENT_STATUS_NAMES[rec.status] || rec.status)}${rec.reason ? ` · причина: ${esc(String(rec.reason).slice(0, 140))}…` : ""}</span></td><td>${rec.status === "proposed" ? `<button data-act="accept" data-uid="${rec.uid}">Принять</button><button data-act="defer" data-uid="${rec.uid}">Отложить</button><button data-act="reject" data-uid="${rec.uid}">Отклонить</button>` : ""}${["approved", "active", "proposed"].includes(rec.status) ? `<button data-act="resolve" data-uid="${rec.uid}">Исход</button>` : ""}<button data-act="view" data-uid="${rec.uid}">Открыть</button></td></tr></tbody></table>`;
+  const st = getState();
+  const uStatus = isUnique ? uniqueStatus(st, rec.eventId) : null;
+  const related = Array.isArray(rec.related) ? rec.related : [];
+  const tech = Array.isArray(rec.reasonTech) ? rec.reasonTech : [];
+  const reason = rec.reason || "Причина генерации не записана (предложение создано в старой версии).";
+  return `${SIM_CSS}<div class="nycsim">
+    <h2>${esc(rec.eventId)} — ${esc(rec.title)}</h2>
+    <p><strong>Категория:</strong> ${esc(CAT_NAMES[rec.category] || rec.category)} · <strong>Где:</strong> ${esc(dName)} · <strong>Время:</strong> ${esc(rec.date)} ${esc(rec.time)} (${esc(PERIOD_NAMES[periodOf(rec.time)])}) · <strong>Ночь:</strong> ${esc(rec.night)}</p>
+    <p><strong>Повторяемость:</strong> ${esc(REPEAT_LABELS[e.repeat || rec.repeat] || e.repeat || "—")} · <strong>Опасность:</strong> ${esc(e.danger ?? rec.danger ?? 0)}/5 · <strong>Риск Маскарада:</strong> ${esc(e.masq ?? rec.masq ?? 0)}/5${isUnique ? ` · <strong>UNIQUE:</strong> ${esc(uStatus?.label || "")}` : ""}</p>
+    ${e.participants ? `<p><strong>Кто участвует:</strong> ${esc(e.participants)}</p>` : ""}
+    <div class="nycsim-box"><strong>Player Hook (можно показать игрокам):</strong><br>${esc(e.hook || "")}</div>
+    ${e.desc ? `<h3>Что произошло (игровая завязка)</h3><p>${esc(e.desc)}</p>` : ""}
+    ${e.gm ? `<h3>Информация для ГМ: настоящая ситуация</h3><p>${esc(e.gm)}</p>` : ""}
+    <div class="nycsim-box"><h3 style="margin-top:0">Причина генерации</h3><p style="margin:0">${esc(reason)}</p></div>
+    <h3>Связь с предыдущими действиями игроков</h3>
+    ${related.length ? `<ul>${related.map(r => `<li><strong>${esc(r.eventId)} — ${esc(r.title)}</strong> (${esc(r.date || "—")} ${esc(r.time || "")}, ночь №${esc(r.night ?? "—")}, ${esc(r.status || "—")}): ${esc(r.why)}</li>`).join("")}</ul>` : `<p><em>Прямых связей с прошлыми событиями не найдено: событие вызвано текущим состоянием города.</em></p>`}
+    <h3>Что произойдёт при игнорировании</h3><p>${esc(rec.ignoreText || (e.neutral ? "Ничего: нейтральное происшествие не меняет город." : `Если не вмешиваться: ${e.outcomes?.f || "ситуация ухудшится"}${e.cons ? ` Последствия: ${changeText(st, e.cons).join(", ") || "—"}.` : ""}`))}</p>
+    ${e.knows ? `<h3>Что знают NPC</h3><ul><li><strong>Достоверно:</strong> ${esc(e.knows.t)}</li><li><strong>Частично:</strong> ${esc(e.knows.p)}</li><li><strong>Ложно:</strong> ${esc(e.knows.f)}</li></ul>` : ""}
+    <h3>Варианты разрешения</h3>
+    ${e.options ? `<ul>${e.options.map(o => `<li>${esc(o)}</li>`).join("")}</ul>` : "<p>—</p>"}
+    ${e.checks ? `<h3>Проверки V20</h3><ul>${e.checks.map(c => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+    ${e.outcomes ? `<h3>Возможные исходы</h3><ul><li><strong>Успех:</strong> ${esc(e.outcomes.s)}</li><li><strong>Частичный успех:</strong> ${esc(e.outcomes.p)}</li><li><strong>Неудача:</strong> ${esc(e.outcomes.f)}</li></ul>` : ""}
+    <details><summary><strong>Технические формулы генерации (скрыто по умолчанию)</strong></summary><ul>${tech.map(t => `<li>${esc(t)}</li>`).join("") || "<li>—</li>"}</ul></details>
+    <p><strong>Статус:</strong> ${esc(EVENT_STATUS_NAMES[rec.status] || rec.status)}${rec.source ? ` · <strong>Источник:</strong> ${esc(rec.source)}` : ""}${rec.wasAccepted ? " · принято ГМ" : ""}</p>
+  </div>`;
+}
+

@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+const f = 'cs/v11-test.mjs';
+let s = fs.readFileSync(f, 'utf8');
+const patch = fs.readFileSync('cs/patches/test-t8-t9.txt', 'utf8');
+const a = s.indexOf("startTest('8. GM-only");
+const b = s.indexOf("// ============================================================ T10: normal event");
+if (a < 0 || b < 0 || b < a) throw new Error('anchors T8/T9 not found ' + a + ' ' + b);
+s = s.slice(0, a) + patch + s.slice(b);
+const patch2 = fs.readFileSync('cs/patches/test-player-ui.txt', 'utf8');
+const c = s.indexOf("await uiStep('player_screenshots', async () => {");
+const d = s.indexOf("\n});\n\nstartTest('29.", c);
+if (c < 0 || d < 0) throw new Error('anchors player not found ' + c + ' ' + d);
+s = s.slice(0, c) + patch2 + s.slice(d);
+fs.writeFileSync(f, s);
+console.log('SPLICED OK chars', s.length);

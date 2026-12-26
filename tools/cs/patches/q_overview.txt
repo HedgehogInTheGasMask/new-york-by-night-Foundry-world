@@ -1,0 +1,24 @@
+function tabOverview(st) {
+  const cat = loadCatalog(); const c = st.campaign;
+  const activeClocks = Object.entries(st.clocks).filter(([, v]) => v.active).length;
+  const pending = st.activeEvents.filter(a => a.status === "proposed" || a.status === "approved").length;
+  const chains = st.activeEvents.length;
+  const uniq = uniqueReport(st);
+  return `${!c.started ? `<div class="nycsim-box"><strong>Требуется первичная настройка.</strong> Генерация событий не запускается до выбора даты, времени и района. <button data-act="setup">Открыть окно настройки</button></div>` : ""}
+  <h2>Обзор города</h2>
+  <table class="nycsim-tbl"><tbody>
+  <tr><td><strong>Игровая дата</strong></td><td>${esc(c.date || "—")}</td><td><strong>Внутриигровое время</strong></td><td>${esc(c.time || "—")} ${c.time ? `(${esc(PERIOD_NAMES[periodOf(c.time)])})` : ""}</td></tr>
+  <tr><td><strong>Текущая игровая ночь</strong></td><td>№${esc(c.nightIndex ?? 0)}</td><td><strong>Текущий район</strong></td><td>${esc(cat.districtById[c.currentDistrict]?.name || "не выбран")}</td></tr>
+  <tr><td><strong>Общий риск Маскарада</strong></td><td>${bar(Math.round(avgStat(st, "masquerade")), 5)}</td><td><strong>Активность Шабаша</strong></td><td>${bar(Math.round(avgStat(st, "sabbat")), 5)}</td></tr>
+  <tr><td><strong>Влияние Камарильи</strong></td><td>${bar(Math.round(avgStat(st, "camarilla")), 5)}</td><td><strong>Активность Анархов</strong></td><td>${bar(Math.round(avgStat(st, "anarch")), 5)}</td></tr>
+  <tr><td><strong>Активные сюжетные цепочки (события в работе)</strong></td><td>${chains}</td><td><strong>Ожидают решения ГМ</strong></td><td>${pending}</td></tr>
+  <tr><td><strong>Активные часы</strong></td><td>${activeClocks} / ${Object.keys(st.clocks).length}</td><td><strong>Записей в истории</strong></td><td>${st.eventHistory.length}</td></tr>
+  <tr><td><strong>UNIQUE использовано</strong></td><td>${uniq.used} из ${uniq.total}</td><td><strong>Версия состояния</strong></td><td>rev ${esc(stateRevOf(st))}</td></tr>
+  </tbody></table>
+  <h3>Часы (кратко)</h3>
+  <table class="nycsim-tbl"><tbody>${Object.entries(st.clocks).map(([id, cl]) => `<tr><td>${esc(cat.clockById[id]?.name || id)}</td><td>${cl.active ? bar(cl.value, 6) : '<span class="nycsim-muted">выключены</span>'}</td></tr>`).join("")}</tbody></table>
+  <h3>Быстрые действия</h3>
+  <div><button data-act="gen">Сгенерировать событие</button><button data-act="genMulti">3 варианта</button><button data-act="neutral">Нейтральное происшествие</button><button data-act="advance">Продвинуть городское время</button><button data-act="rumorGen">Слух для текущего района</button><button data-act="genCharacter">Событие для персонажа</button><button data-act="forecast">Прогноз следующей ночи</button><button data-act="nightly">Отчёт за ночь (Nightly Report)</button><button data-act="setup">Настройка даты и района</button></div>
+  <p class="nycsim-muted">Система предлагает события и последствия, окончательное решение принимает ГМ. Автоматическая симуляция без одобрения выключена по умолчанию. Прогноз следующей ночи и отчёт за ночь состояние мира не меняют.</p>`;
+}
+

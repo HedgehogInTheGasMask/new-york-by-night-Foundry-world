@@ -1,0 +1,20 @@
+// ============================================================ T31 (extra): live main instruction v1.1
+startTest('31. Живая «00 — Главная инструкция системы»: разделы V1.1 в Foundry');
+{
+  const ins = await page.evaluate(async () => {
+    const j = game.journal.getName('00 — Главная инструкция системы');
+    const page = j ? j.pages.contents[0] : null;
+    const txt = page ? String(page.text?.content || '') : '';
+    const plain = txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    const need = ['v1.1', 'Как начать новую хронику и настроить дату', 'Как пользоваться UNIQUE', 'Nightly Report', 'Прогноз', 'Создать резервную копию', 'Восстановить из копии', 'Экспорт', 'Импорт', 'Как завершать игровую ночь', 'Как менять районы', 'Как управлять фракциями', 'Как просматривать слухи', 'Рион Штайнер', 'Скрытые данные и права'];
+    const missing = need.filter(s => !plain.includes(s));
+    let opened = false; let sheetLen = 0;
+    try { await j.sheet.render(true); await new Promise(r => setTimeout(r, 900)); const w = [...document.querySelectorAll('.application.sheet.journal, .journal-sheet, .journal-entry')].pop(); opened = !!w; sheetLen = w ? w.innerText.trim().length : 0; if (w) w.close(); } catch (e) {}
+    return { exists: !!j, gmOnly: j?.ownership?.default ?? null, pageName: page?.name || null, len: txt.length, missing, opened, sheetLen };
+  });
+  QA.instruction = ins;
+  check(ins.exists === true && ins.gmOnly === 0 && ins.len > 6000, 'журнал «00 — Главная инструкция системы» существует в мире, GM-only, объём ' + ins.len + ' символов', ins.pageName);
+  check(ins.missing.length === 0, 'в живой инструкции есть разделы V1.1: UNIQUE, Nightly Report, прогноз, резервные копии, экспорт/импорт, восстановление, районы, фракции, слухи, Рион, права', ins.missing.join(' | ') || 'все разделы найдены');
+  check(ins.opened === true && ins.sheetLen > 3000, 'инструкция открывается в Foundry (лист журнала, ' + ins.sheetLen + ' символов текста)', JSON.stringify({ opened: ins.opened, sheetLen: ins.sheetLen }));
+}
+

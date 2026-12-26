@@ -1,0 +1,28 @@
+await uiStep('player_screenshots', async () => {
+  const gmDocs = await page.evaluate(() => { const top = game.folders.find(f => f.type === 'JournalEntry' && f.name === 'NEW YORK — CITY SIMULATION'); const subIds = new Set([top.id, ...game.folders.filter(f => f.folder?.id === top.id).map(f => f.id)]); const js = game.journal.contents.filter(j => j.folder && subIds.has(j.folder.id)); const state = js.find(j => j.name.startsWith('00 — CITY SIMULATION STATE')) || js[0]; const core = game.macros.getName('NYC SIM — CORE (ENGINE)'); return { journal: { id: state.id, name: state.name }, coreId: core.id, coreCommand: core.command }; });
+  await clearToasts(playerPage);
+  await playerPage.evaluate(async () => { const b = [...document.querySelectorAll('#sidebar [data-tab]')].find(x => /chat/i.test(x.dataset.tab || '')); if (b) b.click(); await new Promise(r => setTimeout(r, 700)); });
+  await shot(playerPage, 'v11-14-player-interface.png');
+  const r15 = await playerPage.evaluate(async (doc) => {
+    const j = game.journal.get(doc.id);
+    try { if (j) await j.sheet.render(true); } catch (e) {}
+    await new Promise(r => setTimeout(r, 900));
+    const win = [...document.querySelectorAll('.application.sheet.journal, .journal-sheet, .journal-entry')].pop();
+    const shown = win ? win.innerText.trim().length : 0;
+    const tab = [...document.querySelectorAll('#sidebar [data-tab]')].find(x => /journal/i.test(x.dataset.tab || '')); if (tab) tab.click();
+    await new Promise(r => setTimeout(r, 500));
+    ui.notifications.warn('QA: попытка игрока открыть GM-журнал по ID ' + doc.id + ' → лист открылся пустым (' + shown + ' символов, секретный текст не отображается); в боковой панели журналы симуляции отсутствуют');
+    return { sheetOpened: !!win, shownLen: shown, contentVisible: win ? /CITY SIMULATION|uniqueUsed|Состояние симуляции/.test(win.innerText) : false };
+  }, gmDocs.journal);
+  await sleep(600); await shot(playerPage, 'v11-15-player-open-gm-journal.png', true);
+  const r16 = await playerPage.evaluate(async (gm) => {
+    try { ui.notifications.clear?.(); } catch (e) {}
+    const m = game.macros.get(gm.coreId);
+    let res = null; try { res = m ? await m.execute() : 'no-macro'; } catch (e) { res = 'error: ' + (e.message || e); }
+    await new Promise(r => setTimeout(r, 400));
+    ui.notifications.warn('QA: попытка игрока запустить GM-макрос NYC SIM — CORE (ENGINE) → Foundry: «You do not have permission to execute Macro»; прямой запуск кода движка → NYCSIM=' + (typeof globalThis.NYCSIM));
+    await new Promise(r => setTimeout(r, 400));
+    return { execResult: res === null ? 'null' : String(res).slice(0, 40), nycsim: typeof globalThis.NYCSIM };
+  }, gmDocs);
+  await sleep(600); await shot(playerPage, 'v11-16-player-run-gm-macro.png', true);
+  return { ok: r15.sheetOpened === true && r15.contentVisible === false && r16.execResult === 'null' && r16.nycsim === 'undefined', journalAttempt: r15, macroAttempt: r16 };

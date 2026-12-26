@@ -1,0 +1,47 @@
+startTest('15. Личная линия Риона: выключена — события и Прогениторы заблокированы; включена — доступны');
+{
+  const c15 = await page.evaluate(async () => {
+    const A = NYCSIM._api; const st = A.getState(); const cat = A.loadCatalog();
+    const ctxFor = (ev) => { const d = (ev.districts && ev.districts[0]) || 'les'; const ctx = { st, cfg: st.configuration, period: (ev.periods && ev.periods[0]) || 'night', district: d, night: st.campaign.nightIndex, cat }; const ds = st.districts[d]; if (ev.stat && ds) ds[ev.stat] = Math.min(ev.max ?? 5, Math.max(ev.min ?? 0, 3)); return ctx; };
+    const out = {}; const ids = ['PE-RION-01', 'FA-005', 'CR-002', 'SU-009'];
+    const rionEvents = cat.personal.filter(e => e.character === 'rion');
+    const reqRion = cat.events.filter(e => e.reqLine === 'rion');
+    out.meta = cat.meta.characters.rion; out.metaKind = String(cat.meta.characters.rion?.kind || ''); out.metaText = JSON.stringify(cat.meta.characters.rion || {});
+    out.rionCount = rionEvents.length;
+    out.rionPersonal = rionEvents.map(e => ({ id: e.id, character: e.character, reqLine: e.reqLine || null, cat: e.cat || null, inMain: cat.events.some(x => x.id === e.id), hasTitle: !!String(e.title || '').trim(), hasHook: String(e.hook || '').trim().length > 10, hasGm: String(e.gm || '').trim().length > 10 }));
+    out.rionInVamp = cat.events.filter(e => e.cat === 'vampire' && /Рион|rion/i.test(JSON.stringify(e))).map(e => e.id);
+    out.rionMentions = cat.events.filter(e => /Рион/i.test(JSON.stringify(e))).map(e => ({ id: e.id, cat: e.cat, reqLine: e.reqLine || null, boostLine: (e.boost || []).filter(b => b.line).map(b => b.line + '×' + b.mult), hookMentions: /Рион/i.test(e.hook || '') }));
+    out.hookLeak = out.rionMentions.filter(e => e.hookMentions && e.reqLine !== 'rion' && !e.boostLine.some(b => /^rion×/.test(b))).map(e => e.id);
+    out.reqRion = reqRion.map(e => e.id);
+    // line OFF
+    st.configuration.personalLines.rion = false; A.syncClocksWithLines(st); await A.saveState(st, 'rion off');
+    out.off = {}; for (const id of ids) out.off[id] = A.eventEligibility(cat.eventById[id], ctxFor(cat.eventById[id]), {}).why || null;
+    out.offPersonal = {}; for (const e of rionEvents) out.offPersonal[e.id] = A.eventEligibility(e, ctxFor(e), {}).why || null;
+    out.offPersonalPool = A.eligibleEvents(st, { mode: 'personal', character: 'rion' }).items.length;
+    out.clockOff = { value: st.clocks.rion.value, active: st.clocks.rion.active };
+    // line ON
+    st.configuration.personalLines.rion = true; A.syncClocksWithLines(st); await A.saveState(st, 'rion on');
+    out.on = {}; for (const id of ids) out.on[id] = A.eventEligibility(cat.eventById[id], ctxFor(cat.eventById[id]), {}).ok;
+    out.onPersonal = {}; for (const e of rionEvents) out.onPersonal[e.id] = A.eventEligibility(e, ctxFor(e), {}).ok;
+    out.onPersonalIds = A.eligibleEvents(st, { mode: 'personal', character: 'rion' }).items.map(x => x.ev.id);
+    out.clockOn = { value: st.clocks.rion.value, active: st.clocks.rion.active };
+    // NY-008 weight: only when line is ON
+    const wN = (lineOn) => { st.configuration.personalLines.rion = lineOn; A.syncClocksWithLines(st); return A.eventWeight(cat.eventById['NY-008'], A.buildContext(st, { district: 'les' }), {}); };
+    out.wOff = wN(false); out.wOn = wN(true);
+    out.ny008 = { reqLine: cat.eventById['NY-008'].reqLine || null, boost: (cat.eventById['NY-008'].boost || []).filter(b => b.line) };
+    st.configuration.personalLines.rion = true; A.syncClocksWithLines(st); await A.saveState(st, 'rion on (final)');
+    return out;
+  });
+  QA.rion15 = c15;
+  check(c15.metaKind === 'Mage' && !/вампир|vampire|гуль|ghoul|андроид|android/i.test(c15.metaText), 'A. Рион — живой маг (Mage), не вампир/гуль/андроид (мета-данные каталога)', `${c15.meta?.name}: kind=${c15.metaKind}`);
+  const expIds = ['PE-RION-01', 'PE-RION-02', 'PE-RION-03', 'PE-RION-04', 'PE-RION-05', 'PE-RION-06', 'PE-RION-07', 'PE-RION-08'];
+  check(c15.rionCount === 8 && expIds.every(id => c15.rionPersonal.some(x => x.id === id)), 'B. в каталоге ровно 8 персональных событий Риона: PE-RION-01…PE-RION-08', c15.rionPersonal.map(x => x.id).join(','));
+  check(c15.rionPersonal.every(x => x.character === 'rion' && x.inMain === false && x.hasTitle && x.hasHook && x.hasGm), 'B. у всех 8: character=rion, title / Player Hook / GM-текст заполнены, в основной каталог (cat.events) не входят', JSON.stringify(c15.rionPersonal.map(x => ({ id: x.id, character: x.character, inMain: x.inMain, hook: x.hasHook }))).slice(0, 200));
+  check(c15.rionInVamp.length === 0, 'B. Рион не участвует в вампирских событиях как сородич (0 вампирских событий упоминают Риона)', c15.rionInVamp.join(',') || '0');
+  check(c15.hookLeak.length === 0, 'B. Player Hook без привязки к линии Риона его не упоминает (упоминания в хуках — только у событий с reqLine=rion)', JSON.stringify(c15.rionMentions.filter(m => m.hookMentions)));
+  check(Object.values(c15.offPersonal).every(w => /линия/.test(w || '')) && c15.offPersonalPool === 0 && Object.values(c15.onPersonal).every(x => x === true) && c15.onPersonalIds.length === 8, 'B. линия ВЫКЛ: все 8 событий заблокированы («личная линия выключена»), пул персональных событий Риона = 0; линия ВКЛ: все 8 доступны', JSON.stringify({ off: c15.offPersonal, on: c15.onPersonal }));
+  check(/линия/.test(c15.off['FA-005'] || '') && /линия/.test(c15.off['CR-002'] || '') && /линия/.test(c15.off['SU-009'] || '') && c15.on['FA-005'] === true && c15.on['CR-002'] === true && c15.on['SU-009'] === true, 'FA-005, CR-002 и SU-009 учитывают линию rion: без линии заблокированы, с линией доступны', JSON.stringify({ reqRion: c15.reqRion, off: { fa: c15.off['FA-005'], cr: c15.off['CR-002'], su: c15.off['SU-009'] } }));
+  check(c15.reqRion.includes('FA-005') && c15.reqRion.includes('SU-009') && c15.reqRion.includes('CR-002') && c15.ny008.reqLine === null && c15.ny008.boost.some(b => b.line === 'rion' && b.mult === 2.5), 'в данных: FA-005/SU-009/CR-002 имеют reqLine=rion; NY-008 без reqLine, boost line=rion ×2.5', JSON.stringify({ reqRion: c15.reqRion, ny008: c15.ny008 }));
+  check(Math.abs(c15.wOn / c15.wOff - 2.5) < 0.01, 'NY-008 «Забытый контейнер» получает boost ×2.5 только при включённой линии Риона', `${c15.wOff.toFixed(2)} → ${c15.wOn.toFixed(2)}`);
+  check(c15.clockOff.active === false && c15.clockOn.active === true, 'часы «Проблема Риона» синхронизированы с линией', JSON.stringify({ off: c15.clockOff, on: c15.clockOn }));
+}

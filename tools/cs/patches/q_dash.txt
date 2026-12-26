@@ -1,0 +1,117 @@
+class SimDashboard extends ApplicationV2 {
+  static DEFAULT_OPTIONS = {
+    id: "nycsim-dashboard",
+    classes: ["nycsim-app"],
+    window: { title: "NEW YORK — CITY SIMULATION CONTROL CENTER", resizable: true },
+    position: { width: 1080, height: 780 },
+  };
+  async _renderHTML() {
+    const st = getState();
+    const div = document.createElement("div");
+    div.className = "nycsim";
+    div.style.cssText = "height:100%;overflow:auto;padding:8px 10px;box-sizing:border-box";
+    if (!st) { div.innerHTML = SIM_CSS + `<div class="nycsim-box"><strong>Хранилище не найдено.</strong> Запустите макрос «NYC SIM — INIT».</div>`; return div; }
+    const v = validateStoredState(st);
+    if (!v.ok) { div.innerHTML = SIM_CSS + `<div class="nycsim-box"><strong>Хранилище повреждено.</strong> ${esc(v.issue)} Автоматический сброс не выполнен. <button data-act="storageHealth">Диагностика и восстановление</button></div>`; return div; }
+    const tab = TABS.some(t => t[0] === _dashTab) ? _dashTab : "overview";
+    let body = "";
+    try {
+      body = tab === "overview" ? tabOverview(st) : tab === "events" ? tabEvents(st) : tab === "unique" ? tabUnique(st) : tab === "districts" ? tabDistricts(st) : tab === "factions" ? tabFactions(st) : tab === "clocks" ? tabClocks(st) : tab === "npc" ? tabNpc(st) : tab === "rumors" ? tabRumors(st) : tab === "history" ? tabHistory(st) : tabSettings(st);
+    } catch (e) { console.error("NYCSIM tab render", e); body = `<div class="nycsim-box">Ошибка отрисовки вкладки: ${esc(e.message)}</div>`; }
+    const tabsHtml = TABS.map(([k, n]) => `<button class="nycsim-tab ${k === tab ? "active" : ""}" data-act="tab" data-tab="${k}">${esc(n)}</button>`).join("");
+    div.innerHTML = `${SIM_CSS}<div class="nycsim-tabs">${tabsHtml}</div>${body}`;
+    const onErr = (e) => { console.error("NYCSIM action", e); handleEngineError(e); };
+    div.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-act]"); if (!b || b.tagName === "SELECT" || b.tagName === "INPUT") return;
+      ev.preventDefault(); ev.stopPropagation();
+      this._act(b, div).catch(onErr);
+    });
+    div.addEventListener("change", (ev) => {
+      const b = ev.target.closest("select[data-act], input[data-act]"); if (!b) return;
+      this._act(b, div).catch(onErr);
+    });
+    return div;
+  }
+  _replaceHTML(result, content) { content.replaceChildren(result); }
+  async _act(el, root) {
+    if (!requireGM()) return;
+    const st = getState(); if (!st) { notify("Хранилище не найдено. Запустите NYC SIM — INIT.", "error"); return; }
+    const act = el.dataset.act; const id = el.dataset.id; const key = el.dataset.key; const uidx = el.dataset.uid; const idx = el.dataset.idx != null ? Number(el.dataset.idx) : null; const nm = el.dataset.name;
+    const rec = uidx ? st.activeEvents.find(a => a.uid === uidx) : null;
+    const cat = loadCatalog();
+    switch (act) {
+      case "tab": setDashTab(el.dataset.tab); break;
+      case "setup": await openSetup(st, { firstRun: !st.campaign.started }); break;
+      case "gen": await flowQuickEvent(st, { source: "dashboard" }); break;
+      case "genMulti": await flowQuickEvent(st, { multi: true, count: 3, source: "multi" }); break;
+      case "genCategory": await flowCategory(st); break;
+      case "genCharacter": await flowCharacter(st); break;
+      case "neutral": await flowNeutralProposal(getState()); break;
+      case "forecast": await flowForecast(getState()); break;
+      case "nightly": await flowNightlyReport(getState()); break;
+      case "genDistrict": {
+        const opts = cat.districts.map(d => `<option value="${d.id}">${esc(d.name)}</option>`).join("");
+        const choice = await dlg({ title: "Событие по району", content: `<div class="nycsim"><p>Выберите район — откроется профиль района, активные фракции, NPC, недавние события, слухи и подходящие происшествия.</p><select name="d">${opts}</select></div>`, width: 520, buttons: confirmButtons("Открыть район", (r) => r.querySelector('[name="d"]').value) });
+        if (choice) await flowDistrictMode(st, choice);
+        break;
+      }
+      case "advance": await flowAdvanceTime(st); break;
+      case "rumorGen": await flowRumorNetwork(st); break;
+      case "accept": if (rec) { await setRecordStatus(st, rec, "approved"); notify("Событие принято."); } break;
+      case "active": if (rec) { await setRecordStatus(st, rec, "active"); notify("Событие запущено (происходит)."); } break;
+      case "defer": if (rec) { await setRecordStatus(st, rec, "deferred"); notify("Событие отложено (в историю)."); } break;
+      case "reject": if (rec) { await setRecordStatus(st, rec, "rejected"); notify("Событие отклонено (в историю)."); } break;
+      case "reroll": if (rec) { await flowReroll(st, rec); } break;
+      case "resolve": if (rec) { if (rec.status === "proposed") await setRecordStatus(st, rec, "approved"); await openResolve(st, rec); } break;
+      case "view": if (rec) await openProposal(st, rec, refreshDash); break;
+      case "publish": if (rec) await publishPlayerHook(rec); break;
+      case "continue": if (rec) await openContinueDialog(st, rec); break;
+      case "districtEdit": if (id) await openDistrictEdit(st, id); break;
+      case "districtMode": if (id) await flowDistrictMode(st, id); break;
+      case "factionEdit": if (id) await openFactionEdit(st, id); break;
+      case "clockEdit": if (id) await openClockEdit(st, id); break;
+      case "npcEdit": if (nm) await openNpcEdit(st, nm); break;
+      case "relationEdit": if (idx != null) await openRelationEdit(st, idx); break;
+      case "relationAdd": await openRelationEdit(st, -1); break;
+      case "relationDelete": if (idx != null) await openRelationDelete(st, idx); break;
+      case "openPage": if (key) await openJournalPage(key); break;
+      case "rumorSpread": if (id) await flowRumorSpread(st, id); break;
+      case "rumorConfirm": if (id) await flowRumorStatus(st, id, "confirmed"); break;
+      case "rumorDeny": if (id) await flowRumorStatus(st, id, "denied"); break;
+      case "rumorHide": if (id) await flowRumorStatus(st, id, "inactive"); break;
+      case "rumorPublish": if (id) { const r = cat.rumorById[id]; if (r) await publishRumor(r); } break;
+      case "rumorFilter": if (key) { _rumorFilter[key] = el.value; } break;
+      case "histFilter": if (key) { _histFilter[key] = el.value; } break;
+      case "histClear": Object.assign(_histFilter, { district: "all", category: "all", status: "all", outcome: "all", character: "all", q: "", dateFrom: "", dateTo: "" }); break;
+      case "evFilter": if (key) { _evFilter[key] = el.value; } break;
+      case "uniqueFilter": _uniqueFilter = el.value || "all"; break;
+      case "uniqueReset": if (id) await flowResetUnique(getState(), id); break;
+      case "npcFilter": if (key) { _npcFilter[key] = el.value; } break;
+      case "npcClear": Object.assign(_npcFilter, { q: "", status: "all", faction: "all" }); break;
+      case "storageHealth": await flowStorageHealth(); break;
+      case "settingsSave": await saveSettings(st, root); break;
+      case "backup": await flowBackup(getState()); break;
+      case "restore": await flowRestore(getState()); break;
+      case "export": { const x = exportStateJson(getState()); notify("Экспорт JSON: " + x.fname); break; }
+      case "import": await flowImport(getState()); break;
+      case "reset": await flowReset(getState()); break;
+      default: notify("Неизвестное действие: " + act, "warn");
+    }
+    this.render();
+  }
+}
+
+async function openDashboard(tab = null) {
+  if (!requireGM()) return null;
+  try { await ensureState(); } catch (e) { await handleEngineError(e); return null; }
+  if (tab) setDashTab(tab);
+  const st = getState();
+  if (!st.campaign.started) {
+    const ok = await openSetup(st, { firstRun: true });
+    if (!ok) notify("Настройка не завершена: генерация событий недоступна до выбора даты, времени и района.", "warn");
+  }
+  if (!_dash) { _dash = new SimDashboard(); await _dash.render({ force: true }); }
+  else { if (!_dash.rendered) await _dash.render({ force: true }); else _dash.render(); try { _dash.bringToTop(); } catch (e) {} }
+  return _dash;
+}
+

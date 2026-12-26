@@ -1,0 +1,100 @@
+startTest('8. GM-only журналы: интерфейс игрока, права и доступ по прямому ID');
+{
+  const gmDocs = await page.evaluate(() => {
+    const top = game.folders.find(f => f.type === 'JournalEntry' && f.name === 'NEW YORK — CITY SIMULATION');
+    const subIds = new Set([top.id, ...game.folders.filter(f => f.folder?.id === top.id).map(f => f.id)]);
+    const js = game.journal.contents.filter(j => j.folder && subIds.has(j.folder.id));
+    const state = js.find(j => j.name.startsWith('00 — CITY SIMULATION STATE')) || js[0];
+    return { folderId: top.id, journals: js.map(j => ({ id: j.id, name: j.name, pageIds: j.pages.contents.map(p => p.id) })), stateId: state.id, statePageId: state.pages.contents[0].id, secret: 'Полное состояние хранится в постоянном хранилище' };
+  });
+  const p8 = await playerPage.evaluate(async (gm) => {
+    const out = {};
+    const usr = game.user;
+    // --- standard interface: journal sidebar ---
+    try { ui.notifications.clear?.(); } catch (e) {}
+    const tabs = [...document.querySelectorAll('#sidebar [data-tab]')];
+    const jtab = tabs.find(t => /journal/i.test(t.dataset.tab || ''));
+    if (jtab) jtab.click();
+    await new Promise(r => setTimeout(r, 1000));
+    const sb = document.querySelector('#sidebar');
+    const sbText = sb ? sb.innerText : '';
+    out.sidebarSimFolder = /CITY SIMULATION/i.test(sbText);
+    out.simTitlesInSidebar = gm.journals.filter(j => sbText.includes(j.name)).length;
+    out.sidebarVisibleDocs = sb ? sb.querySelectorAll('[data-document-id], li.document').length : 0;
+    // --- permissions model ---
+    const folder = game.folders.get(gm.folderId);
+    out.folderPerm = folder ? folder.testUserPermission(usr, 'OBSERVER') : null;
+    const doc = game.journal.get(gm.stateId);
+    out.permLimited = doc ? doc.testUserPermission(usr, 'LIMITED') : null;
+    out.ownership = doc ? doc.ownership : null;
+    // --- direct ID attempt from console: open the sheet ---
+    let sheetErr = null;
+    try { if (doc) await doc.sheet.render(true); } catch (e) { sheetErr = String(e.message || e); }
+    await new Promise(r => setTimeout(r, 1100));
+    const win = [...document.querySelectorAll('.application.sheet.journal, .journal-sheet, .journal-entry')].pop();
+    out.sheet = { opened: !!win, title: win ? (win.querySelector('.window-title')?.textContent || '').trim() : '', contentLen: win ? win.innerText.trim().length : 0, showsSecret: win ? (win.innerText.includes(gm.secret) || String(win.innerHTML).includes('CITY SIMULATION STATE')) : false };
+    out.sheetErr = sheetErr;
+    out.domHasSecret = document.body.innerText.includes(gm.secret);
+    try { if (doc) doc.sheet.close(); } catch (e) {}
+    // --- platform note: Foundry v12 delivers world document data to every client ---
+    out.platform = { docsInClientMemory: gm.journals.filter(j => !!game.journal.get(j.id)).length, pagesInClientMemory: gm.journals.filter(j => { const jj = game.journal.get(j.id); return jj && j.pageIds.some(pid => !!jj.pages.get(pid)); }).length, rawPageLen: doc ? String(doc.pages.contents[0]?.text?.content || '').length : 0, rawReadable: doc ? String(doc.pages.contents[0]?.text?.content || '').includes(gm.secret) : null, totalJournalsInCollection: game.journal.size };
+    // --- settings ---
+    let getRes = 'ok', setRes = 'ok';
+    try { game.settings.get('citySimulation', 'state'); } catch (e) { getRes = String(e.message || e); }
+    try { await game.settings.set('citySimulation', 'state', { version: 1, hacked: true }); } catch (e) { setRes = String(e.message || e); }
+    out.settingsGet = getRes; out.settingsSet = setRes;
+    out.simSettingsRegistered = [...game.settings.settings.entries()].filter(([, v]) => v.namespace === 'citySimulation').length;
+    return out;
+  }, gmDocs);
+  QA.player8 = p8;
+  console.log('  QA.player8 platform note:', JSON.stringify(p8.platform));
+  check(p8.sidebarSimFolder === false && p8.simTitlesInSidebar === 0, 'стандартный интерфейс игрока: в боковой панели нет папки и журналов симуляции (0 из 19)', `документов в панели: ${p8.sidebarVisibleDocs}`);
+  check(p8.folderPerm === false && p8.permLimited === false && p8.ownership?.default === 0, 'права: ownership.default=0, testUserPermission(OBSERVER/LIMITED)=false', JSON.stringify(p8.ownership));
+  check(p8.sheet.opened === true && p8.sheet.showsSecret === false && p8.domHasSecret === false, 'попытка открыть GM-журнал по прямому ID (00 — STATE) даёт пустой лист без содержимого', JSON.stringify(p8.sheet));
+  check(p8.sheetErr === null, 'ошибок при попытке открытия нет (лист открывается пустым)', p8.sheetErr);
+  check(p8.simSettingsRegistered === 0 && /not registered/i.test(p8.settingsGet) && /not registered/i.test(p8.settingsSet), 'настройки citySimulation не зарегистрированы в клиенте игрока: get/set отклонены', `get: ${p8.settingsGet.slice(0, 60)}`);
+  check(p8.platform.docsInClientMemory === 19 && p8.platform.rawPageLen > 0, 'ФАКТ платформы Foundry 12.331: данные мировых документов доставляются клиенту (в памяти 19 журналов; текст страницы читается только из консоли)', JSON.stringify(p8.platform));
+}
+
+startTest('9. GM-макросы и движок: запуск игроком заблокирован (проверка внутри кода и Foundry)');
+{
+  const gmMeta = await page.evaluate(() => {
+    const core = game.macros.getName('NYC SIM — CORE (ENGINE)');
+    const mf = game.folders.find(f => f.type === 'Macro' && f.name === 'NYC SIM');
+    return { coreId: core.id, coreCommand: core.command, simMacros: game.macros.filter(m => m.folder?.id === mf.id).map(m => ({ id: m.id, name: m.name, ownership: m.ownership?.default ?? null })) };
+  });
+  check(gmMeta.simMacros.length === 12 && gmMeta.simMacros.every(m => m.ownership === 0), 'все 12 макросов симуляции имеют ownership default 0', gmMeta.simMacros.length + ' макросов');
+  const p9 = await playerPage.evaluate(async (gm) => {
+    const out = {};
+    out.isGM = game.user.isGM; out.role = game.user.role;
+    out.sidebarTabs = [...document.querySelectorAll('#sidebar [data-tab]')].map(t => t.dataset.tab);
+    out.macroTab = out.sidebarTabs.includes('macros');
+    try { ui.notifications.clear?.(); } catch (e) {}
+    const m = game.macros.get(gm.coreId);
+    out.coreInClient = !!m;
+    // 1) Foundry: try to execute the macro from console
+    let execErr = null; let execRes = 'n/a';
+    try { execRes = m ? await m.execute() : 'no-macro'; } catch (e) { execErr = String(e.message || e); }
+    await new Promise(r => setTimeout(r, 500));
+    out.execRes = execRes === null ? 'null' : execRes === undefined ? 'undefined' : String(execRes).slice(0, 60);
+    out.execErr = execErr;
+    out.execNotes = [...document.querySelectorAll('#notifications li')].map(x => x.innerText);
+    out.nycsimAfterExec = typeof globalThis.NYCSIM;
+    // 2) direct console execution of the CORE source: engine hard guard (!isGM)
+    try { ui.notifications.clear?.(); } catch (e) {}
+    let directErr = null;
+    try { const fn = new Function('return (async () => {' + gm.coreCommand + '\n})()'); await fn(); } catch (e) { directErr = String(e?.message || e); }
+    await new Promise(r => setTimeout(r, 400));
+    out.directErr = directErr; out.nycsimAfterDirect = typeof globalThis.NYCSIM;
+    out.directNotes = [...document.querySelectorAll('#notifications li')].map(x => x.innerText);
+    return out;
+  }, gmMeta);
+  QA.player9 = p9;
+  check(p9.isGM === false && p9.role === 1, 'сессия игрока: role 1, isGM=false', JSON.stringify({ isGM: p9.isGM, role: p9.role }));
+  check(p9.macroTab === false, 'в интерфейсе игрока нет вкладки «Макросы» (директория макросов недоступна)', p9.sidebarTabs.join(','));
+  check(p9.execRes === 'null' && p9.execNotes.some(n => /You do not have permission to execute Macro/i.test(n)) && p9.nycsimAfterExec === 'undefined', 'Foundry отклоняет запуск GM-макроса игроком: «You do not have permission to execute Macro …», движок не загружен', (p9.execNotes[0] || '').slice(0, 110));
+  check(p9.nycsimAfterDirect === 'undefined' && p9.directNotes.some(n => /движок и макросы симуляции доступны только ГМ/i.test(n)), 'прямой запуск кода CORE в консоли блокирует проверка isGM внутри кода: NYCSIM не создан', (p9.directNotes[0] || '').slice(0, 110));
+  const afterInjection = await page.evaluate(() => { const st = NYCSIM._api.getState(); return { state: JSON.stringify(st).length, rev: st.rev, started: st.campaign.started }; });
+  check(afterInjection.rev > 0 && afterInjection.started === true, 'после попыток игрока состояние ГМ не изменено', JSON.stringify(afterInjection));
+}
+

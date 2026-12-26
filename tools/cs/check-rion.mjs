@@ -1,0 +1,10 @@
+import { EVENTS, PERSONAL_EVENTS } from './catalog.mjs';
+const all = [...EVENTS];
+const risky = all.filter(e => /Рион/i.test(JSON.stringify(e)) && e.reqLine !== 'rion' && !(e.boost || []).some(b => b.line === 'rion'));
+console.log('NOGATE:', risky.map(e => e.id + ' hookRion=' + /Рион/i.test(e.hook || '') + ' gmRion=' + /Рион/.test(e.gm || '')));
+for (const e of all.filter(e => /Рион/i.test(e.hook || ''))) console.log('HOOKMENTION', e.id, e.reqLine, '|', e.hook.slice(0, 200));
+const s = EVENTS.find(e => e.id === 'SU-009');
+console.log('SU-009 hook:', s.hook);
+console.log('SU-009 desc:', s.desc);
+const p = PERSONAL_EVENTS.filter(e => e.character === 'rion' && /Рион/i.test(e.hook || ''));
+console.log('rion personal hooks mentioning Rion:', p.map(e => e.id));

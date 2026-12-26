@@ -1,0 +1,167 @@
+// -------------------------------------------------------------- setup ----
+function isValidIsoDate(s) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d && y >= 1900 && y <= 2100;
+}
+function setupReadRaw(root, cat) {
+  const val = (n) => String(root.querySelector(`[name="${n}"]`)?.value ?? "").trim();
+  const chk2 = (n) => !!root.querySelector(`[name="${n}"]`)?.checked;
+  return {
+    date: val("date"), time: val("time").slice(0, 5), district: root.querySelector('[name="district"]')?.value || "",
+    nightRaw: val("night"), maxRaw: val("maxPerNight"), randomRaw: val("randomness"),
+    lines: { vasyan: chk2("line_vasyan"), kid: chk2("line_kid"), chmorg: chk2("line_chmorg"), penislav: chk2("line_penislav"), rion: chk2("line_rion") },
+    autoApprove: chk2("autoApprove"), manualGeneration: chk2("manualGeneration"), offscreenReports: chk2("offscreenReports"),
+    autoApplyConsequences: chk2("autoApplyConsequences"), autoPersonalEvents: chk2("autoPersonalEvents"),
+  };
+}
+function setupValidateRaw(r, cat) {
+  const errs = {};
+  if (!r.date) errs.date = "Укажите дату хроники.";
+  else if (!isValidIsoDate(r.date)) errs.date = "Некорректная дата. Нужен формат ГГГГ-ММ-ДД (год 1900–2100).";
+  if (!r.time) errs.time = "Укажите внутриигровое время.";
+  else if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time)) errs.time = "Некорректное время. Нужен формат ЧЧ:ММ (00:00–23:59).";
+  if (!r.district) errs.district = "Выберите текущий район.";
+  else if (!cat.districtById[r.district]) errs.district = "Район не найден в справочнике.";
+  if (r.nightRaw === "") errs.night = "Укажите номер игровой ночи.";
+  else { const n = Number(r.nightRaw); if (!Number.isInteger(n) || n < 0 || n > 9999) errs.night = "Номер ночи: целое число от 0 до 9999."; }
+  if (r.maxRaw === "") errs.maxPerNight = "Укажите максимум происшествий за ночь.";
+  else { const n = Number(r.maxRaw); if (!Number.isInteger(n) || n < 1 || n > 8) errs.maxPerNight = "Максимум происшествий: целое число от 1 до 8."; }
+  if (r.randomRaw === "") errs.randomness = "Укажите силу случайности (0–2).";
+  else { const n = Number(r.randomRaw); if (!Number.isFinite(n) || n < 0 || n > 2) errs.randomness = "Сила случайности: число от 0 до 2."; }
+  return errs;
+}
+function setupPreviewHtml(r, errs, cat) {
+  const lineNames = Object.entries(r.lines).filter(([, v]) => v).map(([k]) => cat.meta?.characters?.[k]?.name || k).join(", ") || "нет";
+  const errList = Object.entries(errs);
+  return `<strong>Предварительный просмотр конфигурации</strong>
+  <table class="nycsim-tbl"><tbody>
+  <tr><td>Дата хроники</td><td>${esc(r.date || "—")}</td><td>Время</td><td>${esc(r.time || "—")}${/^([01]\d|2[0-3]):[0-5]\d$/.test(r.time) ? ` (${esc(PERIOD_NAMES[periodOf(r.time)])})` : ""}</td></tr>
+  <tr><td>Текущий район</td><td>${esc(cat.districtById[r.district]?.name || "—")}</td><td>Игровая ночь</td><td>${esc(r.nightRaw || "—")}</td></tr>
+  <tr><td>Максимум за ночь</td><td>${esc(r.maxRaw || "—")}</td><td>Сила случайности</td><td>${esc(r.randomRaw || "—")}</td></tr>
+  <tr><td>Активные линии</td><td colspan="3">${esc(lineNames)}</td></tr>
+  <tr><td>Автономность</td><td colspan="3">${r.autoApprove ? "автосимуляция без одобрения ГМ" : "решения принимает ГМ"}; ${r.manualGeneration ? "ручная генерация" : "автогенерация"}; ${r.offscreenReports ? "отчёты off-screen" : "без отчётов off-screen"}</td></tr>
+  </tbody></table>
+  ${errList.length ? `<div style="color:#ff8a8a">Проверьте поля: ${errList.map(([, v]) => esc(v)).join(" ")}</div>` : `<div class="nycsim-muted">Все обязательные поля заполнены корректно. Нажмите «Сохранить».</div>`}`;
+}
+function setupShowErrors(root, errs) {
+  for (const el of root.querySelectorAll(".nycsim-field-err")) {
+    const key = el.dataset.err; el.textContent = errs[key] || "";
+  }
+  for (const inp of root.querySelectorAll("[name]")) {
+    const key = inp.getAttribute("name"); inp.classList.toggle("nycsim-invalid", !!errs[key]);
+  }
+  if (Object.keys(errs).length) {
+    const first = root.querySelector(".nycsim-invalid");
+    try { first?.scrollIntoView({ block: "center" }); } catch (e) {}
+    try { first?.focus(); } catch (e) {}
+  }
+}
+
+async function openInitStatus(st) {
+  const cat = loadCatalog(); const c = st.campaign; const cfg = st.configuration;
+  const activeLines = Object.entries(cfg.personalLines || {}).filter(([, v]) => v).map(([k]) => cat.meta?.characters?.[k]?.name || k).join(", ") || "нет";
+  const content = `${SIM_CSS}<div class="nycsim">
+    <h2>Симуляция уже запущена</h2>
+    <p>Повторный запуск INIT не изменяет состояние, историю, события, слухи и показатели районов.</p>
+    <table class="nycsim-tbl"><tbody>
+    <tr><td><strong>Текущая дата</strong></td><td>${esc(c.date || "—")}</td><td><strong>Время</strong></td><td>${esc(c.time || "—")} ${c.time ? `(${esc(PERIOD_NAMES[periodOf(c.time)])})` : ""}</td></tr>
+    <tr><td><strong>Текущий район</strong></td><td>${esc(cat.districtById[c.currentDistrict]?.name || "не выбран")}</td><td><strong>Номер ночи</strong></td><td>№${esc(c.nightIndex ?? 0)}</td></tr>
+    <tr><td><strong>Активные линии</strong></td><td colspan="3">${esc(activeLines)}</td></tr>
+    <tr><td><strong>Версия состояния</strong></td><td>rev ${esc(stateRevOf(st))}</td><td><strong>Последнее сохранение</strong></td><td>${esc(st.lastUpdate || "—")}</td></tr>
+    <tr><td><strong>История / предложения / слухи</strong></td><td colspan="3">${st.eventHistory.length} / ${st.activeEvents.length} / ${st.rumors.length}</td></tr>
+    </tbody></table>
+    <p class="nycsim-muted">Перенастройка меняет только дату, время, район, номер ночи и параметры настройки. Перед изменением создаётся резервная копия. История, события, слухи и показатели сохраняются.</p>
+  </div>`;
+  const act = await dlg({ title: "NYC SIM — INIT: система уже запущена", content, width: 720, buttons: [
+    { action: "dash", label: "Открыть Dashboard", default: true, callback: () => "dash" },
+    { action: "reconfig", label: "Перенастройка…", callback: () => "reconfig" },
+    { action: "cancel", label: "Закрыть", callback: () => null },
+  ] });
+  if (act === "dash") { await openDashboard("overview"); return true; }
+  if (act === "reconfig") {
+    const ok = await dlg({ title: "Подтверждение перенастройки", content: `<div class="nycsim"><p>Начать перенастройку даты, времени, района и номера ночи?</p><p class="nycsim-muted">История событий (${st.eventHistory.length}), активные предложения (${st.activeEvents.length}), слухи (${st.rumors.length}) и показатели районов и фракций НЕ удаляются. Перед изменением будет создана резервная копия.</p></div>`, width: 560, buttons: confirmButtons("Перейти к перенастройке", () => true) });
+    if (!ok) return false;
+    return await openSetup(st, { reconfig: true });
+  }
+  return false;
+}
+
+async function openSetup(st, opts = {}) {
+  if (st.campaign?.started && !opts.reconfig) return await openInitStatus(st);
+  const cat = loadCatalog(); const c = st.campaign; const cfg = st.configuration;
+  const firstRun = !st.campaign?.started;
+  const dRow = (id) => `<option value="${id}" ${c.currentDistrict === id ? "selected" : ""}>${esc(cat.districtById[id]?.name || id)}</option>`;
+  const chk = (name, val) => `<input type="checkbox" name="${name}" ${val ? "checked" : ""}>`;
+  const errBox = (f) => `<div class="nycsim-field-err" data-err="${f}"></div>`;
+  const initNight = firstRun ? (Number(c.nightIndex) || 1) : Number(c.nightIndex ?? 0);
+  const content = `${SIM_CSS}
+  <style>.nycsim .nycsim-invalid{border:2px solid #e05252 !important;box-shadow:0 0 4px rgba(224,82,82,.6)}.nycsim .nycsim-field-err{color:#ff8a8a;font-size:12px;min-height:0;margin-top:2px}.nycsim .nycsim-field-err:empty{display:none}.nycsim .nycsim-preview{border:1px solid #7a6a4f;border-left:4px solid #b08a45;padding:6px 10px;margin:8px 0;background:rgba(176,138,69,.08)}</style>
+  <div class="nycsim">
+  <p>${firstRun ? "Заполните начальные параметры симуляции. Начальная дата не задаётся автоматически: хроника — Нью-Йорк начала 2000-х, но дату и время выбирает ГМ. До сохранения настройки генерация событий не запускается." : "Перенастройка текущей хроники. История, события, слухи и показатели районов сохраняются. Перед изменением будет создана резервная копия."}</p>
+  <table class="nycsim-tbl"><tbody>
+  <tr><td><strong>Начальная игровая дата *</strong></td><td><input type="date" name="date" value="${esc(c.date || "")}"> <span class="nycsim-muted">ГГГГ-ММ-ДД, например 2000-01-14</span>${errBox("date")}</td></tr>
+  <tr><td><strong>Внутриигровое время *</strong></td><td><input type="time" name="time" value="${esc(c.time || "")}"> <span class="nycsim-muted">ЧЧ:ММ, 18:00 = начало ночи</span>${errBox("time")}</td></tr>
+  <tr><td><strong>Текущий район *</strong></td><td><select name="district"><option value="">— выбрать —</option>${cat.districts.map(d => dRow(d.id)).join("")}</select>${errBox("district")}</td></tr>
+  <tr><td><strong>Текущая игровая ночь *</strong></td><td><input type="number" name="night" min="0" max="9999" step="1" value="${initNight}"> <span class="nycsim-muted">целое число; 1 = первая ночь хроники</span>${errBox("night")}</td></tr>
+  <tr><td><strong>Максимум происшествий за ночь *</strong></td><td><input type="number" name="maxPerNight" min="1" max="8" step="1" value="${Number(cfg.maxPerNight) || 5}"> <span class="nycsim-muted">от 1 до 8</span>${errBox("maxPerNight")}</td></tr>
+  <tr><td><strong>Сила случайности (0–2)</strong></td><td><input type="number" name="randomness" min="0" max="2" step="0.25" value="${Number(cfg.randomness ?? 1)}"> <span class="nycsim-muted">1 — обычная; 0 — почти равновероятно; 2 — выраженные веса</span>${errBox("randomness")}</td></tr>
+  </tbody></table>
+  <h3>Личные сюжетные линии (персональные события)</h3>
+  <div>${["vasyan", "kid", "chmorg", "penislav"].map(k => `<label>${chk("line_" + k, cfg.personalLines?.[k])} ${esc(cat.meta?.characters?.[k]?.name || k)}</label>`).join("")}<label>${chk("line_rion", cfg.personalLines?.rion)} Рион Штайнер (только с согласия ГМ и при наличии Риона в игре)</label></div>
+  <h3>Автономность и отчёты</h3>
+  <div><label>${chk("autoApprove", cfg.autoApprove)} Автоматическая симуляция без одобрения ГМ (не рекомендуется)</label>
+  <label>${chk("manualGeneration", cfg.manualGeneration)} Ручная генерация</label>
+  <label>${chk("offscreenReports", cfg.offscreenReports)} Отчёты об off-screen событиях</label>
+  <label>${chk("autoApplyConsequences", cfg.autoApplyConsequences)} Автоматически применять последствия (не рекомендуется)</label>
+  <label>${chk("autoPersonalEvents", cfg.autoPersonalEvents)} Случайные личные события для активных линий</label></div>
+  <div class="nycsim-preview" id="nyc-init-preview"></div>
+  <p class="nycsim-muted">Начальные показатели районов (2–3) и фракций — условная игровая абстракция. Их можно изменить во вкладках «Районы» и «Фракции». Поля со * обязательны: при ошибке окно не закроется, введённые значения сохранятся.</p>
+  </div>`;
+  const res = await dlg({
+    title: firstRun ? "NEW YORK — CITY SIMULATION: первичная настройка" : "Перенастройка симуляции", content, width: 760,
+    render: (event, element) => {
+      const root = element.querySelector(".nycsim-dlg") || element;
+      const upd = () => {
+        const raw = setupReadRaw(root, cat); const errs = setupValidateRaw(raw, cat);
+        const pv = root.querySelector("#nyc-init-preview"); if (pv) pv.innerHTML = setupPreviewHtml(raw, errs, cat);
+      };
+      root.querySelectorAll("input,select").forEach(el => { el.addEventListener("input", upd); el.addEventListener("change", upd); });
+      upd();
+    },
+    buttons: [
+      { action: "save", label: "Сохранить", default: true, callback: () => {
+        const root = dlgRoot();
+        const raw = setupReadRaw(root, cat);
+        const errs = setupValidateRaw(raw, cat);
+        setupShowErrors(root, errs);
+        const pv = root.querySelector("#nyc-init-preview"); if (pv) pv.innerHTML = setupPreviewHtml(raw, errs, cat);
+        if (Object.keys(errs).length) {
+          notify("NYC SIM: проверьте выделенные поля. Настройка не сохранена.", "error");
+          return new Promise(() => {}); // never resolves: DialogV2 stays open, all entered values are kept
+        }
+        return {
+          date: raw.date, time: raw.time, district: raw.district, night: Number(raw.nightRaw),
+          maxPerNight: clamp(Number(raw.maxRaw), 1, 8), randomness: clamp(Number(raw.randomRaw), 0, 2),
+          lines: raw.lines, autoApprove: raw.autoApprove, manualGeneration: raw.manualGeneration, offscreenReports: raw.offscreenReports,
+          autoApplyConsequences: raw.autoApplyConsequences, autoPersonalEvents: raw.autoPersonalEvents,
+        };
+      } },
+      { action: "cancel", label: "Отмена", callback: () => null },
+    ],
+  });
+  if (!res) return false; // Cancel: close without any state change
+  const wasStarted = !!st.campaign.started;
+  if (wasStarted) await backupState("Перед перенастройкой", st);
+  st.campaign.date = res.date; st.campaign.time = res.time; st.campaign.currentDistrict = res.district; st.campaign.nightIndex = Math.max(0, res.night); st.campaign.started = true;
+  Object.assign(st.configuration, { personalLines: res.lines, autoApprove: res.autoApprove, manualGeneration: res.manualGeneration, offscreenReports: res.offscreenReports, autoApplyConsequences: res.autoApplyConsequences, autoPersonalEvents: res.autoPersonalEvents, maxPerNight: res.maxPerNight, randomness: res.randomness });
+  syncClocksWithLines(st);
+  const dName = cat.districtById[res.district]?.name || res.district;
+  logChange(st, "setup", wasStarted ? `Перенастройка: ${res.date} ${res.time}, район «${dName}», ночь №${res.night}.` : `Хроника инициализирована: ${res.date} ${res.time}, район «${dName}», ночь №${res.night}.`);
+  await saveStateAndMirror(st, wasStarted ? "reconfigure" : "setup");
+  if (wasStarted) { notify("NYC SIM: перенастройка сохранена. История, события, слухи и показатели сохранены."); refreshDash(); }
+  else { notify("NYC SIM: система успешно инициализирована. Конфигурация сохранена."); await openDashboard("overview"); }
+  return true;
+}
+

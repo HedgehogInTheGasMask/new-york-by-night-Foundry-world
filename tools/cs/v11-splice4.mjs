@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+const f = 'cs/v11-test.mjs';
+let s = fs.readFileSync(f, 'utf8');
+const patch = fs.readFileSync('cs/patches/test-t15.txt', 'utf8');
+const a = s.indexOf("startTest('15. Личная линия Риона");
+const b = s.indexOf("startTest('16. События ЧМОргенштерна", a);
+if (a < 0 || b < 0 || b < a) throw new Error('anchors T15 not found ' + a + ' ' + b);
+if (s.slice(a, b).includes("QA.rion15")) throw new Error('T15 already patched');
+s = s.slice(0, a) + patch + s.slice(b);
+const summ = s.indexOf("// ============================================================ Summary");
+if (summ < 0) throw new Error('summary anchor missing');
+if (s.includes("startTest('31. Живая")) throw new Error('T31 already present');
+s = s.slice(0, summ) + fs.readFileSync('cs/patches/test-t31.txt', 'utf8') + s.slice(summ);
+s = s.replace("qa: { user: qaUser, player8: QA.player8, player9: QA.player9, conflict_mode: QA.conflict_mode }", "qa: { user: qaUser, player8: QA.player8, player9: QA.player9, conflict_mode: QA.conflict_mode, rion15: QA.rion15, instruction: QA.instruction }");
+fs.writeFileSync(f, s);
+console.log('SPLICED4 OK chars', s.length, 'hasT31', s.includes("startTest('31. Живая"), 'hasRion15', s.includes('rion15: QA.rion15'));

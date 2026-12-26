@@ -1,0 +1,17 @@
+async function publishPlayerHook(record) {
+  const cat = loadCatalog(); const ev = cat.eventById[record.eventId] || (record.neutral ? NEUTRAL_EVENT : null);
+  const hook = (record.hook && record.hook.trim()) ? record.hook : (ev?.hook || "");
+  const title = record.title || ev?.title || "Городское происшествие";
+  const html = `<div style="border:1px solid #7a6a4f;border-left:4px solid #b08a45;padding:8px 12px;background:rgba(176,138,69,.08)"><h3 style="margin:0 0 4px">${esc(title)}</h3><p style="margin:0">${esc(hook)}</p></div>`;
+  // Public message only: title + Player Hook. No GM description, true nature, danger, checks, outcomes, consequences or names.
+  const msg = await ChatMessage.create({ content: html, speaker: { alias: "Городские новости" }, whisper: [], blind: false });
+  notify("Player Hook опубликован в чат (только название и Player Hook, без GM-секретов).");
+  return msg;
+}
+async function publishRumor(r) {
+  const html = `<div style="border:1px solid #7a6a4f;border-left:4px solid #b08a45;padding:8px 12px;background:rgba(176,138,69,.08)"><p style="margin:0"><em>Слух:</em> ${esc(r.text)}</p></div>`;
+  const msg = await ChatMessage.create({ content: html, speaker: { alias: "Городские слухи" }, whisper: [], blind: false });
+  notify("Текст слуха опубликован в чат (без достоверности и GM-сведений).");
+  return msg;
+}
+

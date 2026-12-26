@@ -1,0 +1,25 @@
+function tabNpc(st) {
+  const cat = loadCatalog();
+  const fl = _npcFilter;
+  const q = String(fl.q || "").toLowerCase();
+  const list = cat.npcs.filter(n => {
+    const s = st.npcStates[n.name] || {};
+    if (fl.status !== "all" && (s.status || n.status) !== fl.status) return false;
+    if (fl.faction !== "all" && n.faction !== fl.faction) return false;
+    if (q && !(`${n.name} ${n.role || ""} ${n.plans || ""} ${(n.links || []).join(" ")} ${s.note || ""} ${s.lastEvent || ""}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  const recentFor = (name) => (st.eventHistory || []).filter(h => `${h.title || ""} ${h.participants || ""} ${h.summary || ""}`.includes(name)).slice(0, 2).map(h => `${h.date} ${h.time || ""} · ${h.eventId} — ${h.outcomeName || EVENT_STATUS_NAMES[h.status] || h.status}`);
+  const statusSel = ["all", ...Object.keys(STATUS_NAMES)].map(k => `<option value="${k}" ${fl.status === k ? "selected" : ""}>${k === "all" ? "все статусы" : esc(STATUS_NAMES[k])}</option>`).join("");
+  const facSel = [`<option value="all" ${fl.faction === "all" ? "selected" : ""}>все фракции</option>`].concat(cat.factions.map(f => `<option value="${f.id}" ${fl.faction === f.id ? "selected" : ""}>${esc(f.name)}</option>`)).join("");
+  const rows = list.map(n => {
+    const s = st.npcStates[n.name] || {};
+    const rec = recentFor(n.name);
+    return `<tr><td><strong>${esc(n.name)}</strong><br><span class="nycsim-muted">${esc(cat.factionById[n.faction]?.name || "—")}</span></td><td>${esc(STATUS_NAMES[s.status] || s.status || "—")}</td><td>${esc(cat.districtById[s.location || n.location]?.name || "—")}</td><td>${esc(n.role || "")}</td><td>${esc((n.links || []).join(", ") || "—")}</td><td>${esc(n.plans || "—")}</td><td>${esc(s.lastEvent || "—")}${rec.length ? `<br><span class="nycsim-muted">${rec.map(esc).join("<br>")}</span>` : ""}</td><td><button data-act="npcEdit" data-name="${esc(n.name)}">Изменить</button></td></tr>`;
+  }).join("");
+  return `<h2>NPC</h2><p class="nycsim-muted">Панель меняет только состояние в симуляции (статус, локация, заметка). Actor и токены не изменяются и не перемещаются без подтверждения ГМ.</p>
+  <p>Поиск: <input type="text" data-act="npcFilter" data-key="q" value="${esc(fl.q)}" placeholder="имя, роль, план, связь, заметка"> <select data-act="npcFilter" data-key="status">${statusSel}</select> <select data-act="npcFilter" data-key="faction">${facSel}</select> <button data-act="npcClear">Сбросить фильтры</button></p>
+  <p class="nycsim-muted">Показано: ${list.length} из ${cat.npcs.length}. Поиск применяется по Enter или после выхода из поля.</p>
+  <table class="nycsim-tbl"><tbody><tr><th>Имя</th><th>Состояние</th><th>Последняя локация</th><th>Роль</th><th>Связи</th><th>Активные планы</th><th>Последнее событие / история</th><th></th></tr>${rows || '<tr><td colspan="8"><em>Нет NPC по фильтру.</em></td></tr>'}</tbody></table>`;
+}
+

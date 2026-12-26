@@ -1,0 +1,23 @@
+async function setRecordStatus(st, rec, status) {
+  if (!rec) return;
+  if (status === "approved" || status === "active") {
+    rec.wasAccepted = true;
+    if (!rec.approvedAt) rec.approvedAt = nowIso();
+    if (rec.repeat === "unique" || loadCatalog().eventById[rec.eventId]?.repeat === "unique") {
+      // Note: a proposal / approval does NOT consume a unique event. It is consumed only on a resolved outcome.
+      logChange(st, "unique", `UNIQUE ${rec.eventId} «${rec.title}»: статус «${EVENT_STATUS_NAMES[status]}» (событие ещё не израсходовано).`);
+    }
+  }
+  if (status === "deferred" || status === "rejected") {
+    rec.status = status; rec.closedAt = nowIso();
+    if (status === "deferred") rec.deferredAt = rec.closedAt; else rec.rejectedAt = rec.closedAt;
+    st.activeEvents = st.activeEvents.filter(a => a.uid !== rec.uid);
+    st.eventHistory.unshift(clone(rec)); if (st.eventHistory.length > 500) st.eventHistory.length = 500;
+    logChange(st, "event", `Событие ${rec.eventId} «${rec.title}»: статус «${EVENT_STATUS_NAMES[status]}».`);
+    await saveStateAndMirror(st, "status " + status);
+  } else {
+    rec.status = status;
+    logChange(st, "event", `Событие ${rec.eventId} «${rec.title}»: статус «${EVENT_STATUS_NAMES[status] || status}».`);
+    await saveState(st, "status " + status);
+  }
+}
